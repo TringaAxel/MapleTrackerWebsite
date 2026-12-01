@@ -175,7 +175,7 @@
       en: {
         "meta.title": "Privacy Policy — Maple Tracker",
         "legal.title": "Privacy<br><em>Policy.</em>",
-        "legal.updated": "Last updated: October 9, 2026",
+        "legal.updated": "Last updated: December 1, 2026",
         "privacy.1.title": "1. Introduction",
         "privacy.1.body": "Axel Tringa (\"we\", \"us\", \"our\") operates Maple Tracker (the \"App\"). This policy explains how the iOS and Android versions handle information. Platform-specific features are identified below; iCloud synchronization is available on iOS, not Android.",
         "privacy.2.title": "2. Data Stored Locally",
@@ -189,6 +189,7 @@
         "privacy.5.title": "5. Firebase Services",
         "privacy.5.intro": "We use Google Firebase for:",
         "privacy.5.push": "<strong>Push notifications:</strong> Firebase Messaging processes installation identifiers, a messaging registration token and app/configuration information. On Android, automatic registration can occur when Firebase initializes even if you decline usage analytics or notification display permission. The app stores its current messaging token locally; blocking visible notifications does not itself disable Firebase registration.",
+        "privacy.5.config": "<strong>Update checks (iOS):</strong> the app asks Firebase Remote Config whether an update is required. Remote Config processes an app instance identifier and app and device information, such as the app version, language and country. No trip, residency or profile data is sent.",
         "privacy.5.analytics": "<strong>Optional usage analytics:</strong> Firebase Analytics receives feature interactions, app/device information and analytics identifiers when enabled. The SDK can derive approximate location from the device’s IP address. The app does not provide advertising features.",
         "privacy.5.note": "Usage analytics is off by default. You can enable it by accepting the onboarding analytics step or in Settings, and disable it later in Settings. Disabling Firebase Analytics also resets its local data and app-instance identifier; it does not delete events already transmitted to Firebase.",
         "privacy.6.title": "6. Information You Choose to Provide",
@@ -219,7 +220,7 @@
       fr: {
         "meta.title": "Politique de confidentialité — Maple Tracker",
         "legal.title": "Politique de<br><em>confidentialité.</em>",
-        "legal.updated": "Dernière mise à jour : 9 octobre 2026",
+        "legal.updated": "Dernière mise à jour : 1er décembre 2026",
         "privacy.1.title": "1. Introduction",
         "privacy.1.body": "Axel Tringa (« nous », « notre », « nos ») exploite Maple Tracker (l’« Application »). Cette politique explique comment les versions iOS et Android traitent les renseignements. Les fonctions propres à chaque plateforme sont précisées ci-dessous ; la synchronisation iCloud est disponible sur iOS, pas sur Android.",
         "privacy.2.title": "2. Données stockées localement",
@@ -233,6 +234,7 @@
         "privacy.5.title": "5. Services Firebase",
         "privacy.5.intro": "Nous utilisons Google Firebase pour :",
         "privacy.5.push": "<strong>Notifications poussées :</strong> Firebase Messaging traite des identifiants d’installation, un jeton d’enregistrement de messagerie et des informations sur l’app et sa configuration. Sur Android, l’enregistrement automatique peut avoir lieu à l’initialisation de Firebase même si vous refusez les statistiques d’utilisation ou l’affichage des notifications. L’app conserve son jeton courant localement ; bloquer les notifications visibles ne désactive pas, à lui seul, l’enregistrement Firebase.",
+        "privacy.5.config": "<strong>Vérifications de mise à jour (iOS) :</strong> l’application demande à Firebase Remote Config si une mise à jour est requise. Remote Config traite un identifiant d’instance de l’application et des informations sur l’application et l’appareil, comme la version de l’application, la langue et le pays. Aucune donnée de voyage, de résidence ou de profil n’est envoyée.",
         "privacy.5.analytics": "<strong>Statistiques d’utilisation facultatives :</strong> lorsqu’il est activé, Firebase Analytics reçoit les interactions avec les fonctionnalités, des informations sur l’app et l’appareil ainsi que des identifiants statistiques. Le SDK peut déduire une localisation approximative de l’adresse IP de l’appareil. L’app ne propose pas de fonctionnalités publicitaires.",
         "privacy.5.note": "Les statistiques sont désactivées par défaut. Vous pouvez les activer en acceptant l’étape dédiée pendant l’accueil initial ou dans les paramètres, puis les désactiver dans les paramètres. La désactivation de Firebase Analytics réinitialise aussi ses données locales et l’identifiant de l’instance de l’app ; elle ne supprime pas les événements déjà transmis à Firebase.",
         "privacy.6.title": "6. Informations que vous choisissez de fournir",
