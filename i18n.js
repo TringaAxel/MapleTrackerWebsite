@@ -175,7 +175,7 @@
       en: {
         "meta.title": "Privacy Policy — Maple Tracker",
         "legal.title": "Privacy<br><em>Policy.</em>",
-        "legal.updated": "Last updated: December 1, 2026",
+        "legal.updated": "Last updated: December 2, 2026",
         "privacy.1.title": "1. Introduction",
         "privacy.1.body": "Axel Tringa (\"we\", \"us\", \"our\") operates Maple Tracker (the \"App\"). This policy explains how the iOS and Android versions handle information. Platform-specific features are identified below; iCloud synchronization is available on iOS, not Android.",
         "privacy.2.title": "2. Data Stored Locally",
@@ -220,7 +220,7 @@
       fr: {
         "meta.title": "Politique de confidentialité — Maple Tracker",
         "legal.title": "Politique de<br><em>confidentialité.</em>",
-        "legal.updated": "Dernière mise à jour : 1er décembre 2026",
+        "legal.updated": "Dernière mise à jour : 2 décembre 2026",
         "privacy.1.title": "1. Introduction",
         "privacy.1.body": "Axel Tringa (« nous », « notre », « nos ») exploite Maple Tracker (l’« Application »). Cette politique explique comment les versions iOS et Android traitent les renseignements. Les fonctions propres à chaque plateforme sont précisées ci-dessous ; la synchronisation iCloud est disponible sur iOS, pas sur Android.",
         "privacy.2.title": "2. Données stockées localement",
