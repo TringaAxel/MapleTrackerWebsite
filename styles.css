@@ -1132,6 +1132,7 @@ html[data-lang="fr"] .shot-fr {
   width: 100%;
   max-width: 380px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -1622,8 +1623,11 @@ html[data-lang="fr"] .shot-fr {
   font-weight: 700;
 }
 
+/* On a screen too narrow for both, the count moves under "Total" and stays on the right. */
 .tally .tally-total {
   padding-top: 20px;
+  flex-wrap: wrap;
+  row-gap: 6px;
   border-bottom: 0;
 }
 
@@ -1634,6 +1638,7 @@ html[data-lang="fr"] .shot-fr {
 }
 
 .tally .tally-total dd {
+  margin-left: auto;
   font-size: 2.25rem;
   font-weight: 740;
   line-height: 1;
@@ -2699,6 +2704,28 @@ html[data-lang="fr"] .shot-fr {
   .footer-top {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* A trip no longer fits on one line: the dates move to a second line, under the name and the days. */
+  .trip {
+    padding: 13px 14px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 2px 10px;
+  }
+
+  .trip .flag {
+    grid-row: span 2;
+  }
+
+  .trip-main {
+    display: contents;
+  }
+
+  .trip-main span {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    white-space: normal;
+  }
 }
 
 /* Below this width a four-digit count is wider than a third of the tile, so each card becomes a row. */
@@ -2732,6 +2759,23 @@ html[data-lang="fr"] .shot-fr {
 
   .phone {
     width: 252px;
+  }
+
+  .trip {
+    padding: 12px;
+    column-gap: 8px;
+  }
+
+  .trip-main strong {
+    font-size: 0.9375rem;
+  }
+
+  .trip-days {
+    font-size: 0.875rem;
+  }
+
+  .privacy-copy h2 {
+    font-size: 2.125rem;
   }
 }
 
