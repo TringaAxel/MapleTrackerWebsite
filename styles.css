@@ -547,7 +547,7 @@ svg {
 }
 
 .phone-screen {
-  aspect-ratio: 644 / 1400;
+  aspect-ratio: 660 / 1435;
   overflow: hidden;
   border-radius: 46px;
   background: #111112;
@@ -585,6 +585,7 @@ html[data-lang="fr"] .shot-fr {
   box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   backdrop-filter: blur(20px) saturate(140%);
+  text-align: left;
   animation: drift 6s ease-in-out infinite alternate;
 }
 
@@ -606,34 +607,50 @@ html[data-lang="fr"] .shot-fr {
   white-space: nowrap;
 }
 
-.float-status {
+.float-people {
   top: 138px;
   right: -8px;
 }
 
 .float-trip {
   right: calc(50% + 122px);
-  bottom: 196px;
+  bottom: 290px;
   animation-delay: -2.2s;
 }
 
 .float-quiz {
   right: 6px;
-  bottom: 84px;
+  bottom: 36px;
   animation-delay: -4s;
 }
 
-.dot-ok {
-  width: 32px;
-  height: 32px;
+.avatars {
   flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(52, 199, 89, 0.16);
+  display: flex;
 }
 
-.dot-ok svg,
+.avatars i {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #1e1e21;
+  border-radius: 50%;
+  background: #2b2b2f;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.avatars i:first-child {
+  background: #3d1a18;
+  color: #ff6a5e;
+}
+
+.avatars i + i {
+  margin-left: -10px;
+}
+
 .check svg {
   width: 16px;
   height: 16px;
@@ -2390,14 +2407,20 @@ html[data-lang="fr"] .shot-fr {
     font-size: 0.8125rem;
   }
 
-  .float-status {
+  .float-people {
     top: 104px;
     right: -6px;
   }
 
+  .avatars i {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+
   .float-trip {
     right: auto;
-    bottom: 96px;
+    bottom: 24px;
     left: -6px;
   }
 
