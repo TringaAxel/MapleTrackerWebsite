@@ -796,6 +796,109 @@ html[data-lang="fr"] .shot-fr {
   color: var(--paper-muted);
 }
 
+/* Phones sized by their container: radii, bezel and island scale with the width */
+
+.phone.phone-fluid {
+  width: 100%;
+  padding: 3.2cqw;
+  border-radius: 18cqw;
+  transform: none;
+}
+
+.phone.phone-fluid::after {
+  top: 6.4cqw;
+  width: 29.5cqw;
+  height: 8.3cqw;
+  border-radius: 6.4cqw;
+}
+
+.phone-fluid .phone-screen {
+  border-radius: 14.7cqw;
+}
+
+/* New in 1.3 */
+
+.new-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.new-copy .section-head {
+  margin-bottom: 36px;
+}
+
+.new-copy .checks {
+  max-width: 34em;
+}
+
+.duo {
+  position: relative;
+  width: min(100%, 500px);
+  aspect-ratio: 500 / 640;
+  justify-self: center;
+}
+
+.duo::before {
+  content: "";
+  position: absolute;
+  inset: 12% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 59, 48, 0.38), transparent 66%);
+  filter: blur(34px);
+}
+
+.duo-phone {
+  position: absolute;
+  width: 54%;
+  container-type: inline-size;
+}
+
+.duo-back {
+  top: 9%;
+  left: 3%;
+  transform: rotate(-6deg);
+}
+
+.duo-front {
+  top: 0;
+  right: 3%;
+  transform: rotate(4deg);
+}
+
+.news {
+  margin-top: clamp(64px, 8vw, 112px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tile.news-tile {
+  min-height: 0;
+  padding: clamp(28px, 3.2vw, 40px);
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 18px;
+  grid-column: auto;
+}
+
+.news-tile h3 {
+  margin-top: 8px;
+  font-size: 1.625rem;
+}
+
+.glyph svg {
+  width: 28px;
+  height: 28px;
+  color: var(--white);
+}
+
+.glyph-leaf svg {
+  width: 26px;
+  fill: var(--red);
+}
+
 /* Bento */
 
 .bento {
@@ -1664,7 +1767,8 @@ html[data-lang="fr"] .shot-fr {
     linear-gradient(180deg, var(--tile-2), var(--tile));
 }
 
-.platform-glyph {
+.platform-glyph,
+.glyph {
   width: 64px;
   height: 64px;
   display: grid;
@@ -2154,6 +2258,7 @@ html[data-lang="fr"] .shot-fr {
   }
 }
 
+#new,
 #features,
 #how,
 #download,
@@ -2226,6 +2331,11 @@ html[data-lang="fr"] .shot-fr {
   .facts-grid > div:nth-child(odd) {
     padding-left: 0;
     border-left: 0;
+  }
+
+  .new-grid,
+  .news {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .tile-wide {
