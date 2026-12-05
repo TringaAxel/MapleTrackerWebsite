@@ -57,11 +57,16 @@ const asMarkup = value => collapse(decode(value)).replace(/'/g, '"');
 
 const problems = [];
 const { shared, pages } = loadDictionaries();
+const sharedUsed = new Set();
 
 for (const [page, file] of Object.entries(PAGES)) {
   const html = readFileSync(join(root, file), "utf8");
   const copy = { en: { ...shared.en, ...pages[page].en }, fr: { ...shared.fr, ...pages[page].fr } };
   const used = new Set(["meta.title", "meta.description"]);
+
+  // i18n.js picks the dictionary from this attribute, not from the file name.
+  const declaredPage = html.match(/<body[^>]*\bdata-page="([^"]*)"/)?.[1];
+  if (declaredPage !== page) problems.push(`${file}: data-page is "${declaredPage}", expected "${page}"`);
 
   for (const key of Object.keys(pages[page].en)) if (!(key in pages[page].fr)) problems.push(`${page}: "${key}" has no French text`);
   for (const key of Object.keys(pages[page].fr)) if (!(key in pages[page].en)) problems.push(`${page}: "${key}" has no English text`);
@@ -70,9 +75,14 @@ for (const [page, file] of Object.entries(PAGES)) {
     for (const key of [element.text, element.html, element.ariaKey]) {
       if (!key) continue;
       used.add(key);
+      if (key in shared.en) sharedUsed.add(key);
       for (const language of ["en", "fr"]) {
         if (copy[language][key] === undefined) problems.push(`${file}: "${key}" is missing in ${language}`);
       }
+    }
+    // data-i18n sets textContent, which would delete any element typed inside.
+    if (element.text && /<[a-z]/i.test(element.inner ?? "")) {
+      problems.push(`${file}: "${element.text}" holds markup, so it needs data-i18n-html`);
     }
     // The English typed in the page is what shows without JavaScript, so it must match the dictionary.
     if (element.text && copy.en[element.text] !== undefined && asText(element.inner ?? "") !== collapse(copy.en[element.text])) {
@@ -93,11 +103,24 @@ for (const [page, file] of Object.entries(PAGES)) {
 
   for (const key of Object.keys(pages[page].en)) if (!used.has(key)) problems.push(`${page}: "${key}" is never used in ${file}`);
 
+  // A screenshot comes as an English and a French image of the same screen, each named for its language.
+  const shots = { en: [], fr: [] };
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
+    const language = tag.match(/\bclass="[^"]*\bshot-(en|fr)\b/)?.[1];
+    const source = tag.match(/\bsrc="([^"]*)"/)?.[1] ?? "";
+    if (!language) continue;
+    shots[language].push(source);
+    if (!source.includes(`-${language}-`)) problems.push(`${file}: the ${language} image "${source}" is not a "-${language}-" file`);
+  }
+  const inFrench = source => source.replace("-en-", "-fr-");
+  if (shots.en.map(inFrench).join() !== shots.fr.join()) problems.push(`${file}: the English and French screenshots do not pair up`);
+
   for (const [, reference] of html.matchAll(/\b(?:src|href)="([^"#?:]+\.[a-z0-9]+)(?:[?#][^"]*)?"/gi)) {
     if (!existsSync(join(root, reference))) problems.push(`${file}: "${reference}" does not exist`);
   }
 }
 
+for (const key of Object.keys(shared.en)) if (!sharedUsed.has(key)) problems.push(`shared: "${key}" is never used in any page`);
 for (const key of Object.keys(shared.en)) if (!(key in shared.fr)) problems.push(`shared: "${key}" has no French text`);
 for (const key of Object.keys(shared.fr)) if (!(key in shared.en)) problems.push(`shared: "${key}" has no English text`);
 
