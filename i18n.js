@@ -380,18 +380,20 @@
     terms: {
       en: {
         "meta.title": "Terms of Service — Maple Tracker",
+        "meta.description": "The terms that apply when you use Maple Tracker.",
         "legal.title": "Terms of<br><em>Service.</em>",
-        "legal.updated": "Last updated: October 9, 2026",
+        "legal.updated": "Last updated: December 5, 2026",
         "terms.1.title": "1. Acceptance of Terms",
         "terms.1.body": "By downloading, installing, or using Maple Tracker (the \"App\"), you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, do not use the App.",
         "terms.2.title": "2. Description of Service",
-        "terms.2.body": "Maple Tracker is an independent personal tool for iOS and Android that helps users keep residence and travel records, estimate days of presence in Canada, practise citizenship questions and generate PDF reports. Features and backup options vary by platform. Estimates and automatic detection can be incomplete or inaccurate; review and correct your records.",
+        "terms.2.body": "Maple Tracker is an independent personal tool for iOS and Android that helps users keep residence and travel records for one or more people, estimate days of presence in Canada, practise citizenship questions and generate PDF reports. Features and backup options vary by platform. Estimates and automatic detection can be incomplete or inaccurate; review and correct your records.",
         "terms.3.title": "3. Disclaimer",
         "terms.3.body": "Maple Tracker is NOT an official tool of Immigration, Refugees and Citizenship Canada (IRCC) or any government agency. The calculations and information provided by the App are for personal reference only and should not be considered legal advice. Always verify your eligibility with IRCC or a qualified immigration professional before applying for citizenship.",
         "terms.4.title": "4. User Data",
-        "terms.4.body": "Trip and residence records are stored on your device. On iOS, you can optionally synchronize them through your private iCloud account; location samples are included only when Location History Sync is separately enabled. Android has no iCloud or Maple Tracker cloud synchronization, but system backup or device transfer may include app data according to your device settings. You are responsible for checking your records and retaining any reports or backups you need.",
+        "terms.4.body": "Trip and residence records are stored on your device. On iOS, you can optionally synchronize them through your private iCloud account. Location samples are never included. Android has no iCloud or Maple Tracker cloud synchronization. In the App’s Settings, you can save a backup file to a place you choose and restore it later. You are responsible for checking your records and retaining any reports or backups you need.",
         "terms.5.title": "5. Location Services",
-        "terms.5.body": "Automatic trip detection is optional and requires the relevant location permissions. On Android, country lookup may use the system geocoding provider over the network and is not guaranteed to be available or accurate. Background tracking uses a visible Android location service and requires background location and notification permissions. The ongoing notification and the app’s Settings let you stop tracking; you can also revoke permissions in device settings.",
+        "terms.5.body": "Automatic trip detection is optional and requires the relevant location permissions. To find the country, the App uses the iOS or Android geocoding service, which may use the network and is not guaranteed to be available or accurate. On Android, tracking uses a visible location service with an ongoing notification. To stop automatic tracking, revoke location permission in your device settings. On Android, the ongoing notification also has a Stop tracking action.",
+        "terms.5.note": "On Android, tracking can stop if permissions are revoked, the process is terminated, the app is force-stopped or the device restarts; reopening the app may be required. Manual trip entry remains available. The Privacy Policy describes platform-specific location, backup, analytics and deletion behavior.",
         "terms.6.title": "6. Intellectual Property",
         "terms.6.body": "All content, design, and code in Maple Tracker are the property of Axel Tringa. The maple leaf design elements are inspired by the Canadian flag and are used in a non-commercial, informational context.",
         "terms.7.title": "7. Limitation of Liability",
@@ -399,24 +401,24 @@
         "terms.8.title": "8. Modifications",
         "terms.8.body": "We reserve the right to modify these Terms at any time. Continued use of the App after changes constitutes acceptance of the updated Terms.",
         "terms.9.title": "9. Contact",
-        "terms.9.body": "For questions about these Terms, contact us at <a href=\"mailto:axel@mapletracker.ca\">axel@mapletracker.ca</a>.",
-        "legal.tagline": "Independent citizenship presence tracking for iOS and Android.",
-        "terms.5.note": "On Android, tracking can stop if permissions are revoked, the process is terminated, the app is force-stopped or the device restarts; reopening the app may be required. Manual trip entry remains available. The Privacy Policy describes platform-specific location, backup, analytics and deletion behavior."
+        "terms.9.body": "For questions about these Terms, contact us at <a href=\"mailto:axel@mapletracker.ca\">axel@mapletracker.ca</a>."
       },
       fr: {
         "meta.title": "Conditions d’utilisation — Maple Tracker",
+        "meta.description": "Les conditions qui s’appliquent lorsque vous utilisez Maple Tracker.",
         "legal.title": "Conditions<br><em>d’utilisation.</em>",
-        "legal.updated": "Dernière mise à jour : 9 octobre 2026",
+        "legal.updated": "Dernière mise à jour : 5 décembre 2026",
         "terms.1.title": "1. Acceptation des conditions",
         "terms.1.body": "En téléchargeant, installant ou utilisant Maple Tracker (l’« Application »), vous acceptez d’être lié par les présentes conditions d’utilisation (les « Conditions »). Si vous n’acceptez pas ces Conditions, n’utilisez pas l’Application.",
         "terms.2.title": "2. Description du service",
-        "terms.2.body": "Maple Tracker est un outil personnel indépendant pour iOS et Android qui permet de conserver ses données de résidence et de voyages, d’estimer ses jours de présence au Canada, de réviser les questions de citoyenneté et de générer des rapports PDF. Les fonctions et les options de sauvegarde varient selon la plateforme. Les estimations et la détection automatique peuvent être incomplètes ou inexactes ; vérifiez et corrigez vos données.",
+        "terms.2.body": "Maple Tracker est un outil personnel indépendant pour iOS et Android qui permet de conserver les données de résidence et de voyages d’une ou de plusieurs personnes, d’estimer les jours de présence au Canada, de réviser les questions de citoyenneté et de générer des rapports PDF. Les fonctions et les options de sauvegarde varient selon la plateforme. Les estimations et la détection automatique peuvent être incomplètes ou inexactes ; vérifiez et corrigez vos données.",
         "terms.3.title": "3. Avis de non-responsabilité",
         "terms.3.body": "Maple Tracker N’EST PAS un outil officiel d’Immigration, Réfugiés et Citoyenneté Canada (IRCC) ni d’un organisme gouvernemental. Les calculs et renseignements fournis par l’Application sont destinés à votre usage personnel seulement et ne constituent pas des conseils juridiques. Vérifiez toujours votre admissibilité auprès d’IRCC ou d’un professionnel qualifié en immigration avant de présenter une demande de citoyenneté.",
         "terms.4.title": "4. Données de l’utilisateur",
-        "terms.4.body": "Les données de voyage et de résidence sont enregistrées sur votre appareil. Sur iOS, vous pouvez les synchroniser avec votre compte iCloud privé ; les échantillons de localisation sont inclus uniquement si leur synchronisation est activée séparément. Android ne propose ni iCloud ni synchronisation cloud propre à Maple Tracker, mais la sauvegarde système ou le transfert entre appareils peut inclure les données de l’app selon les réglages du téléphone. Vous devez vérifier vos données et conserver les rapports ou sauvegardes dont vous avez besoin.",
+        "terms.4.body": "Les données de voyage et de résidence sont enregistrées sur votre appareil. Sur iOS, vous pouvez les synchroniser avec votre compte iCloud privé. Les échantillons de localisation n’en font jamais partie. Android ne propose ni iCloud ni synchronisation cloud propre à Maple Tracker. Dans les réglages de l’Application, vous pouvez enregistrer un fichier de sauvegarde à l’endroit de votre choix, puis le restaurer plus tard. Vous devez vérifier vos données et conserver les rapports ou sauvegardes dont vous avez besoin.",
         "terms.5.title": "5. Services de localisation",
-        "terms.5.body": "La détection automatique des voyages est facultative et nécessite les autorisations de localisation correspondantes. Sur Android, la recherche du pays peut utiliser le fournisseur de géocodage système par le réseau ; sa disponibilité et son exactitude ne sont pas garanties. Le suivi en arrière-plan utilise un service Android visible et nécessite les autorisations de localisation en arrière-plan et de notification. La notification permanente et les paramètres de l’app permettent d’arrêter le suivi ; vous pouvez aussi retirer les autorisations dans les paramètres du téléphone.",
+        "terms.5.body": "La détection automatique des voyages est facultative et nécessite les autorisations de localisation correspondantes. Pour trouver le pays, l’Application utilise le service de géocodage d’iOS ou d’Android, qui peut utiliser le réseau ; sa disponibilité et son exactitude ne sont pas garanties. Sur Android, le suivi utilise un service de localisation visible, accompagné d’une notification permanente. Pour arrêter le suivi automatique, retirez l’autorisation de localisation dans les réglages de votre appareil. Sur Android, la notification permanente propose aussi une action Arrêter le suivi.",
+        "terms.5.note": "Sur Android, le suivi peut s’arrêter si les autorisations sont retirées, le processus fermé, l’app arrêtée de force ou le téléphone redémarré ; il peut être nécessaire de rouvrir l’app. La saisie manuelle des voyages reste disponible. La politique de confidentialité décrit les comportements de localisation, de sauvegarde, de statistiques et de suppression propres à chaque plateforme.",
         "terms.6.title": "6. Propriété intellectuelle",
         "terms.6.body": "Tout le contenu, la conception et le code de Maple Tracker sont la propriété d’Axel Tringa. Les éléments graphiques de feuille d’érable sont inspirés du drapeau canadien et sont utilisés dans un contexte non commercial et informatif.",
         "terms.7.title": "7. Limitation de responsabilité",
@@ -424,9 +426,7 @@
         "terms.8.title": "8. Modifications",
         "terms.8.body": "Nous nous réservons le droit de modifier les présentes Conditions en tout temps. L’utilisation continue de l’Application après une modification constitue votre acceptation des Conditions mises à jour.",
         "terms.9.title": "9. Contact",
-        "terms.9.body": "Pour toute question concernant les présentes Conditions, écrivez-nous à <a href=\"mailto:axel@mapletracker.ca\">axel@mapletracker.ca</a>.",
-        "legal.tagline": "Suivi indépendant de présence pour la citoyenneté sur iOS et Android.",
-        "terms.5.note": "Sur Android, le suivi peut s’arrêter si les autorisations sont retirées, le processus fermé, l’app arrêtée de force ou le téléphone redémarré ; il peut être nécessaire de rouvrir l’app. La saisie manuelle des voyages reste disponible. La politique de confidentialité décrit les comportements de localisation, de sauvegarde, de statistiques et de suppression propres à chaque plateforme."
+        "terms.9.body": "Pour toute question concernant les présentes Conditions, écrivez-nous à <a href=\"mailto:axel@mapletracker.ca\">axel@mapletracker.ca</a>."
       }
     }
   };
