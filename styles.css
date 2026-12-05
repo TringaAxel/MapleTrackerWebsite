@@ -1345,53 +1345,17 @@ html[data-lang="fr"] .shot-fr {
 
 /* Tile: widget */
 
-.home {
-  display: grid;
-  grid-template-columns: repeat(4, 46px);
-  gap: 14px;
+.home-shot {
+  width: 100%;
+  max-width: 264px;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 44px -14px var(--red-glow);
 }
 
-.home i {
-  aspect-ratio: 1;
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.widget {
-  grid-column: span 2;
-  grid-row: span 2;
-  padding: 13px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border: 1px solid var(--line-2);
-  border-radius: 24px;
-  background: linear-gradient(160deg, #2a2a2e, #141416);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 44px -10px var(--red-glow);
-}
-
-.widget img {
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-}
-
-.widget strong {
-  font-size: 1.5rem;
-  font-weight: 760;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-}
-
-.widget small {
-  display: block;
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.home-shot img {
+  width: 100%;
+  height: auto;
 }
 
 .meter {
