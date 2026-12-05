@@ -1052,60 +1052,42 @@ html[data-lang="fr"] .shot-fr {
   gap: 28px;
 }
 
-.ring {
-  position: relative;
+.leaf-gauge {
   width: 262px;
   flex: none;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 67, 59, 0.2), transparent 70%);
+  box-shadow: 0 0 90px -20px var(--red-glow);
 }
 
-.ring svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+/* The app's leaf: 140 of 236 points across the ring, filled from the bottom to the share of days counted.
+   In viewBox units, the 50-unit outline is the app's 1.8 points at that size. */
+.leaf-gauge svg {
+  width: 59%;
   overflow: visible;
-  transform: rotate(-90deg);
 }
 
-.ring-track {
+.leaf-empty {
+  fill: rgba(255, 255, 255, 0.05);
+}
+
+.leaf-level {
+  fill: #ff6a5e;
+}
+
+.leaf-outline {
   fill: none;
-  stroke: #2b2b2f;
-  stroke-width: 16;
+  stroke: #ff6a5e;
+  stroke-width: 50;
+  stroke-linejoin: round;
 }
 
-.ring-progress {
-  fill: none;
-  stroke: var(--red);
-  stroke-width: 16;
-  stroke-linecap: round;
-  stroke-dasharray: 653.5;
-  stroke-dashoffset: 36;
-  filter: drop-shadow(0 0 14px var(--red-glow));
-}
-
-.ring-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.ring-label strong {
-  font-size: 3.25rem;
-  font-weight: 720;
-  line-height: 1;
-  letter-spacing: -0.06em;
-}
-
-.ring-label span {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.leaf-liquid {
+  transform-box: fill-box;
 }
 
 .stats {
@@ -1476,63 +1458,31 @@ html[data-lang="fr"] .shot-fr {
 .theme-card {
   position: absolute;
   width: 62%;
-  padding: 16px;
-  display: grid;
-  gap: 9px;
+  aspect-ratio: 660 / 540;
+  overflow: hidden;
   border-radius: 20px;
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
 }
 
-.theme-card b {
-  font-size: 1.375rem;
-  font-weight: 760;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-}
-
-.theme-card i {
-  height: 6px;
-  border-radius: 3px;
+/* Crops the capture to the profile selector and the leaf. */
+.theme-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
 }
 
 .theme-light {
   top: 0;
   left: 0;
-  background: #f4f3f0;
-  color: var(--paper-ink);
   transform: rotate(-5deg);
-}
-
-.theme-light b {
-  color: #1a8c3b;
-}
-
-.theme-light i {
-  background: #dcdad4;
 }
 
 .theme-dark {
   right: 0;
   bottom: 0;
   border: 1px solid var(--line-2);
-  background: #17171a;
   transform: rotate(4deg);
-}
-
-.theme-dark b {
-  color: var(--green);
-}
-
-.theme-dark i {
-  background: #2e2e33;
-}
-
-.theme-card i:first-of-type {
-  width: 70%;
-}
-
-.theme-card i:last-of-type {
-  width: 45%;
 }
 
 /* Count explainer */
@@ -2304,13 +2254,13 @@ html[data-lang="fr"] .shot-fr {
   transform: translateY(26px);
 }
 
-.is-visible .ring-progress {
-  animation: draw 1.6s var(--ease) 0.15s backwards;
+.is-visible .leaf-liquid {
+  animation: rise 1.8s var(--ease) 0.3s backwards;
 }
 
-@keyframes draw {
+@keyframes rise {
   from {
-    stroke-dashoffset: 653.5;
+    transform: translateY(100%);
   }
 }
 
@@ -2651,7 +2601,7 @@ html[data-lang="fr"] .shot-fr {
     gap: 22px;
   }
 
-  .ring {
+  .leaf-gauge {
     width: 218px;
   }
 

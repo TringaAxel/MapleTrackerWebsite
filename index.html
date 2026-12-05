@@ -256,9 +256,22 @@
               <p data-i18n="features.dashBody">Days present, days outside Canada, days remaining and a projected date, without rebuilding a spreadsheet.</p>
             </div>
             <div class="dash" aria-hidden="true">
-              <div class="ring">
-                <svg viewBox="0 0 240 240"><circle class="ring-track" cx="120" cy="120" r="104"/><circle class="ring-progress" cx="120" cy="120" r="104"/></svg>
-                <div class="ring-label"><strong>94%</strong><span data-i18n="ui.complete">complete</span></div>
+              <div class="leaf-gauge">
+                <svg viewBox="0 0 3906 4061">
+                  <defs>
+                    <path id="leaf-shape" d="M1863 4061L1908 3198L1797 3100L938 3251L1054 2931L1034 2858L93 2096L305 1997L339 1918L153 1346L695 1461L768 1423L873 1176L1296 1630L1407 1573L1203 521L1530 710L1621 683L1953 31L2285 683L2376 710L2703 521L2499 1573L2610 1630L3033 1176L3138 1423L3211 1461L3753 1346L3567 1918L3601 1997L3813 2096L2872 2858L2852 2931L2968 3251L2109 3100L1998 3198L2043 4061Z"/>
+                    <clipPath id="leaf-clip"><use href="#leaf-shape"/></clipPath>
+                    <linearGradient id="leaf-liquid-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5433b"/><stop offset="1" stop-color="#8e1f1a"/></linearGradient>
+                  </defs>
+                  <use class="leaf-empty" href="#leaf-shape"/>
+                  <g clip-path="url(#leaf-clip)">
+                    <g class="leaf-liquid">
+                      <rect y="223" width="3906" height="3838" fill="url(#leaf-liquid-fill)"/>
+                      <rect class="leaf-level" y="223" width="3906" height="42"/>
+                    </g>
+                  </g>
+                  <use class="leaf-outline" href="#leaf-shape"/>
+                </svg>
               </div>
               <div class="stats">
                 <div><small data-i18n="ui.present">Days present</small><strong class="is-green" data-i18n="ui.presentValue">1,035</strong></div>
@@ -334,10 +347,16 @@
           </article>
 
           <article class="tile tile-third reveal">
-            <div class="tile-art" aria-hidden="true">
+            <div class="tile-art">
               <div class="themes">
-                <div class="theme-card theme-light"><b data-i18n="ui.presentValue">1,035</b><i></i><i></i></div>
-                <div class="theme-card theme-dark"><b data-i18n="ui.presentValue">1,035</b><i></i><i></i></div>
+                <div class="theme-card theme-light">
+                  <img class="shot-en" src="screens/dashboard-en-light.webp" width="660" height="1435" loading="lazy" decoding="async" alt="Top of the dashboard in light mode: the profile selector and the maple leaf">
+                  <img class="shot-fr" src="screens/dashboard-fr-light.webp" width="660" height="1435" loading="lazy" decoding="async" alt="Haut du tableau de bord en mode clair : le sélecteur de profil et la feuille d’érable">
+                </div>
+                <div class="theme-card theme-dark">
+                  <img class="shot-en" src="screens/dashboard-en-dark.webp" width="660" height="1435" loading="lazy" decoding="async" alt="Top of the dashboard in dark mode: the profile selector and the maple leaf">
+                  <img class="shot-fr" src="screens/dashboard-fr-dark.webp" width="660" height="1435" loading="lazy" decoding="async" alt="Haut du tableau de bord en mode sombre : le sélecteur de profil et la feuille d’érable">
+                </div>
               </div>
             </div>
             <h3 data-i18n="extras.themeTitle">Light or dark.</h3>
