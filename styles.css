@@ -899,6 +899,62 @@ html[data-lang="fr"] .shot-fr {
   fill: var(--red);
 }
 
+/* A look inside: a row of phones that scrolls sideways when it does not fit */
+
+.inside-row {
+  padding-bottom: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: max(24px, env(safe-area-inset-left, 0px));
+  scrollbar-width: thin;
+}
+
+.inside-row:focus-visible {
+  outline-offset: -2px;
+}
+
+.inside-list {
+  width: max-content;
+  margin-inline: auto;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 250px;
+  gap: 32px;
+}
+
+.inside-list li {
+  scroll-snap-align: start;
+}
+
+.inside-phone {
+  container-type: inline-size;
+}
+
+.paper .phone-fluid {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 36px 60px -28px rgba(40, 24, 8, 0.55);
+}
+
+.inside figcaption {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inside figcaption h3 {
+  font-size: 1.375rem;
+}
+
+.inside figcaption p {
+  color: var(--paper-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
 /* Bento */
 
 .bento {
@@ -2259,6 +2315,7 @@ html[data-lang="fr"] .shot-fr {
 }
 
 #new,
+#inside,
 #features,
 #how,
 #download,
@@ -2336,6 +2393,11 @@ html[data-lang="fr"] .shot-fr {
   .new-grid,
   .news {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inside-list {
+    grid-auto-columns: 220px;
+    gap: 24px;
   }
 
   .tile-wide {
@@ -2553,6 +2615,15 @@ html[data-lang="fr"] .shot-fr {
   .bento {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+
+  .inside-row {
+    scroll-padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  }
+
+  .inside-list {
+    grid-auto-columns: 208px;
+    gap: 18px;
   }
 
   .tile,
