@@ -25,7 +25,7 @@
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="legal-page" data-page="terms">
+<body class="legal-page" data-page="terms" data-track-page="Website Terms Of Service">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="site-header">
@@ -33,17 +33,17 @@
       <div class="nav">
         <a class="brand" href="index.html" aria-label="Maple Tracker home" data-i18n-aria-label="nav.home"><img src="app-icon-128.png" width="34" height="34" alt=""><span>Maple Tracker</span></a>
         <nav class="nav-links" aria-label="Primary navigation" data-i18n-aria-label="nav.label">
-          <a href="index.html#features" data-i18n="nav.features">Features</a>
-          <a href="index.html#how" data-i18n="nav.how">How it works</a>
-          <a href="index.html#privacy" data-i18n="nav.privacy">Privacy</a>
-          <a href="index.html#faq" data-i18n="nav.faq">FAQ</a>
+          <a href="index.html#features" data-track="Header Features" data-i18n="nav.features">Features</a>
+          <a href="index.html#how" data-track="Header How It Works" data-i18n="nav.how">How it works</a>
+          <a href="index.html#privacy" data-track="Header Privacy" data-i18n="nav.privacy">Privacy</a>
+          <a href="index.html#faq" data-track="Header FAQ" data-i18n="nav.faq">FAQ</a>
         </nav>
         <div class="nav-actions">
           <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="language.label">
-            <button type="button" id="lang-en" data-language="en" aria-pressed="true">EN</button>
-            <button type="button" id="lang-fr" data-language="fr" aria-pressed="false">FR</button>
+            <button type="button" id="lang-en" data-language="en" data-track="Language" data-track-action="Selected" aria-pressed="true">EN</button>
+            <button type="button" id="lang-fr" data-language="fr" data-track="Language" data-track-action="Selected" aria-pressed="false">FR</button>
           </div>
-          <a class="nav-cta" href="index.html#download" data-store-link data-i18n="nav.cta">Get the app</a>
+          <a class="nav-cta" href="index.html#download" data-store-link data-track="Header Get The App" data-i18n="nav.cta">Get the app</a>
         </div>
       </div>
     </div>
@@ -78,14 +78,14 @@
       </div>
       <div class="footer-col">
         <h2 data-i18n="footer.appTitle">Get the app</h2>
-        <a href="https://apps.apple.com/ca/app/maple-tracker/id6758927692">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=com.axeltringa.mapletracker">Google Play</a>
+        <a href="https://apps.apple.com/ca/app/maple-tracker/id6758927692" data-track="Footer App Store">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.axeltringa.mapletracker" data-track="Footer Google Play">Google Play</a>
       </div>
       <div class="footer-col">
         <h2 data-i18n="footer.infoTitle">Information</h2>
-        <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy policy</a>
-        <a href="terms-of-service.html" data-i18n="footer.terms">Terms of service</a>
-        <a href="mailto:axel@mapletracker.ca">axel@mapletracker.ca</a>
+        <a href="privacy-policy.html" data-track="Footer Privacy Policy" data-i18n="footer.privacy">Privacy policy</a>
+        <a href="terms-of-service.html" data-track="Footer Terms Of Service" data-i18n="footer.terms">Terms of service</a>
+        <a href="mailto:axel@mapletracker.ca" data-track="Footer Email">axel@mapletracker.ca</a>
       </div>
     </div>
     <div class="shell">
@@ -97,5 +97,6 @@
   </footer>
 
   <script src="i18n.js"></script>
+  <script src="analytics.js"></script>
 </body>
 </html>
