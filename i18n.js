@@ -43,8 +43,8 @@
   const pages = {
     home: {
       en: {
-        "meta.title": "Maple Tracker – Track Your 1,095 Days to Canadian Citizenship",
-        "meta.description": "A free app that counts your days of physical presence in Canada toward citizenship, logs every trip and helps you practise for the test. For iPhone and Android.",
+        "meta.title": "Maple Tracker – Track 1,095 Days to Canadian Citizenship",
+        "meta.description": "A free app that counts your days of physical presence in Canada toward citizenship, logs every trip and helps you practise for the test. iPhone and Android.",
         "hero.new": "New",
         "hero.announce": "Now available on Android",
         "hero.lead": "Track your physical presence, keep every trip organized, and see your path to Canadian citizenship in one calm, private place.",
@@ -196,8 +196,8 @@
         "closing.title": "Make every day<br><em>count.</em>"
       },
       fr: {
-        "meta.title": "Maple Tracker – Vos 1 095 jours vers la citoyenneté canadienne",
-        "meta.description": "Une application gratuite qui compte vos jours de présence physique au Canada pour la citoyenneté, consigne chaque voyage et vous aide à préparer l’examen. Pour iPhone et Android.",
+        "meta.title": "Maple Tracker – 1 095 jours vers la citoyenneté canadienne",
+        "meta.description": "Application gratuite qui compte vos jours de présence physique au Canada pour la citoyenneté, consigne vos voyages et prépare à l’examen. iPhone et Android.",
         "hero.new": "Nouveau",
         "hero.announce": "Maintenant offert sur Android",
         "hero.lead": "Suivez votre présence physique, gardez chaque voyage bien organisé et visualisez votre parcours vers la citoyenneté canadienne dans un seul endroit calme et privé.",
@@ -351,8 +351,8 @@
     },
     privacy: {
       en: {
-        "meta.title": "Privacy Policy — Maple Tracker",
-        "meta.description": "How Maple Tracker handles your information.",
+        "meta.title": "Privacy Policy — Maple Tracker for iPhone and Android",
+        "meta.description": "How Maple Tracker handles your information: what stays on your phone, what is optional, and which services the iPhone and Android apps and this website use.",
         "legal.title": "Privacy<br><em>Policy.</em>",
         "legal.updated": "Last updated: December 6, 2026",
         "privacy.1.title": "1. Introduction",
@@ -399,7 +399,7 @@
       },
       fr: {
         "meta.title": "Politique de confidentialité — Maple Tracker",
-        "meta.description": "Comment Maple Tracker traite vos renseignements.",
+        "meta.description": "Comment Maple Tracker traite vos renseignements : ce qui reste sur votre téléphone, ce qui est facultatif et les services qu’utilisent les apps et ce site.",
         "legal.title": "Politique de<br><em>confidentialité.</em>",
         "legal.updated": "Dernière mise à jour : 6 décembre 2026",
         "privacy.1.title": "1. Introduction",
@@ -447,8 +447,8 @@
     },
     terms: {
       en: {
-        "meta.title": "Terms of Service — Maple Tracker",
-        "meta.description": "The terms that apply when you use Maple Tracker.",
+        "meta.title": "Terms of Service — Maple Tracker for iPhone and Android",
+        "meta.description": "The terms that apply when you use Maple Tracker, the free iPhone and Android app that counts your days of physical presence in Canada toward citizenship.",
         "legal.title": "Terms of<br><em>Service.</em>",
         "legal.updated": "Last updated: December 5, 2026",
         "terms.1.title": "1. Acceptance of Terms",
@@ -473,7 +473,7 @@
       },
       fr: {
         "meta.title": "Conditions d’utilisation — Maple Tracker",
-        "meta.description": "Les conditions qui s’appliquent lorsque vous utilisez Maple Tracker.",
+        "meta.description": "Les conditions qui s’appliquent lorsque vous utilisez Maple Tracker, l’application gratuite qui compte vos jours de présence au Canada pour la citoyenneté.",
         "legal.title": "Conditions<br><em>d’utilisation.</em>",
         "legal.updated": "Dernière mise à jour : 5 décembre 2026",
         "terms.1.title": "1. Acceptation des conditions",
