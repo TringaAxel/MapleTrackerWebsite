@@ -5,20 +5,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import vm from "node:vm";
+import { loadDictionaries } from "./dictionaries.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PAGES = { home: "index.html", privacy: "privacy-policy.html", terms: "terms-of-service.html" };
 const VOID_TAGS = new Set(["br", "img", "meta", "link", "input", "hr"]);
 const ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " " };
-
-function loadDictionaries() {
-  const source = readFileSync(join(root, "i18n.js"), "utf8");
-  const start = source.indexOf("const shared");
-  const end = source.indexOf("const STORES");
-  if (start < 0 || end < 0) throw new Error("i18n.js: cannot find the dictionaries");
-  return vm.runInNewContext(`${source.slice(start, end)}; ({ shared, pages })`);
-}
 
 function innerHtmlAt(html, tagName, contentStart) {
   const tag = new RegExp(`<(/?)${tagName}\\b[^>]*>`, "gi");
@@ -56,7 +48,7 @@ const asText = value => collapse(decode(value.replace(/<[^>]+>/g, "")));
 const asMarkup = value => collapse(decode(value)).replace(/'/g, '"');
 
 const problems = [];
-const { shared, pages } = loadDictionaries();
+const { shared, pages } = loadDictionaries(join(root, "i18n.js"));
 const sharedUsed = new Set();
 
 for (const [page, file] of Object.entries(PAGES)) {

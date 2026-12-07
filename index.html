@@ -3,33 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Maple Tracker</title>
-  <meta name="description" content="Maple Tracker counts days of physical presence in Canada for you and the people you track, keeps every trip in order and helps you prepare for the citizenship test. For iPhone and Android.">
+  <title>Maple Tracker – Track Your 1,095 Days to Canadian Citizenship</title>
+  <meta name="description" content="Maple Tracker counts your days of physical presence in Canada toward citizenship, logs every trip and helps you practise for the test. For iPhone and Android, no account needed.">
   <meta name="theme-color" content="#09090b">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6758927692">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Maple Tracker">
-  <meta property="og:title" content="Maple Tracker">
-  <meta property="og:description" content="Count days of physical presence in Canada for you and the people you track, keep every trip in order and prepare for the citizenship test.">
-  <meta property="og:url" content="https://mapletracker.ca/">
-  <meta property="og:image" content="https://mapletracker.ca/app-icon.png">
-  <link rel="canonical" href="https://mapletracker.ca/">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-    (() => {
-      const requested = new URLSearchParams(window.location.search).get("lang");
-      let saved = null;
-      try { saved = localStorage.getItem("maple-tracker-language"); } catch (_) {}
-      const preferred = requested || saved || navigator.languages?.[0] || navigator.language || "en";
-      const language = preferred.toLowerCase().startsWith("fr") ? "fr" : "en";
-      document.documentElement.lang = language;
-      document.documentElement.dataset.lang = language;
-    })();
-  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home" data-track-page="Website Home">
@@ -47,8 +29,8 @@
         </nav>
         <div class="nav-actions">
           <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="language.label">
-            <button type="button" id="lang-en" data-language="en" data-track="Language" data-track-action="Selected" aria-pressed="true">EN</button>
-            <button type="button" id="lang-fr" data-language="fr" data-track="Language" data-track-action="Selected" aria-pressed="false">FR</button>
+            <a id="lang-en" data-language="en" data-track="Language" data-track-action="Selected">EN</a>
+            <a id="lang-fr" data-language="fr" data-track="Language" data-track-action="Selected">FR</a>
           </div>
           <a class="nav-cta" href="#download" data-store-link data-track="Header Get The App" data-i18n="nav.cta">Get the app</a>
         </div>
@@ -474,6 +456,8 @@
           <h2 data-i18n-html="faq.title">Questions,<br><em>answered clearly.</em></h2>
         </div>
         <div class="faq-list reveal">
+          <details data-track="FAQ What It Is"><summary data-i18n="faq.whatQuestion">What is Maple Tracker?</summary><p data-i18n="faq.whatAnswer">Maple Tracker is an app for iPhone and Android that counts your days of physical presence in Canada toward citizenship. It keeps a log of your trips outside Canada, offers 170 practice questions for the citizenship test and generates a PDF report of your count. It is made in Canada by an independent developer and is not affiliated with IRCC.</p></details>
+          <details data-track="FAQ Days Needed"><summary data-i18n="faq.daysQuestion">How many days do I need to apply for Canadian citizenship?</summary><p data-i18n="faq.daysAnswer">You need at least 1,095 days of physical presence in Canada during the five years before you apply. Each day spent in Canada as a temporary resident or protected person before you became a permanent resident counts as half a day, up to 365 days. Maple Tracker estimates this total from your dates and trips.</p></details>
           <details data-track="FAQ Official App"><summary data-i18n="faq.oneQuestion">Is Maple Tracker an official IRCC app?</summary><p data-i18n="faq.oneAnswer">No. Maple Tracker is an independent personal tracking tool and is not affiliated with the Government of Canada. Always verify your eligibility and dates with IRCC before applying.</p></details>
           <details data-track="FAQ When To Apply"><summary data-i18n="faq.twoQuestion">Does Maple Tracker tell me when I can apply?</summary><p data-i18n="faq.twoAnswer">It shows an estimate of your physical presence and a projected date. It does not assess the other citizenship requirements, so check your dates with the official IRCC physical presence calculator before you apply. The FAQ tab in the app links to it.</p></details>
           <details data-track="FAQ Several People"><summary data-i18n="faq.peopleQuestion">Can I track more than one person?</summary><p data-i18n="faq.peopleAnswer">Yes. Since version 1.3, you can add the people you count days for. Each one has their own permanent residence date, status before PR, arrival date, trips and quiz progress, and you switch between them at the top of the dashboard. A trip taken together can be copied to the others who travelled.</p></details>
@@ -481,6 +465,7 @@
           <details data-track="FAQ Location"><summary data-i18n="faq.fourQuestion">Does automatic trip detection send my location to a server?</summary><p data-i18n="faq.fourAnswer">Not to Maple Tracker, which runs no server that receives your location. To find the country you are in, the app passes your position to your phone’s geocoding service, Apple’s on iPhone and the device’s on Android, which may use the network. On iPhone, location samples and the trip in progress are stored on your phone and are never synchronized through iCloud, even with iCloud sync on. On Android, the app keeps only the country it detects, not your coordinates.</p></details>
           <details data-track="FAQ Account"><summary data-i18n="faq.fiveQuestion">Do I need to create an account?</summary><p data-i18n="faq.fiveAnswer">No. You can begin tracking without providing a name, email address or immigration documents.</p></details>
           <details data-track="FAQ Export"><summary data-i18n="faq.sixQuestion">Can I export my information?</summary><p data-i18n="faq.sixAnswer">Yes. Maple Tracker generates a PDF summary of a person’s residency timeline, trips and current count, with their name on it, in English and French.</p></details>
+          <details data-track="FAQ Languages"><summary data-i18n="faq.languagesQuestion">Which languages does Maple Tracker support?</summary><p data-i18n="faq.languagesAnswer">Maple Tracker is available in 14 languages: English, French, Spanish, Portuguese, German, Italian, Greek, Russian, Ukrainian, Arabic, Punjabi, Simplified Chinese, Japanese and Korean.</p></details>
         </div>
       </div>
     </section>
@@ -524,7 +509,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js"></script>
+  <script src="site.js"></script>
   <script src="motion.js"></script>
   <script src="analytics.js"></script>
 </body>

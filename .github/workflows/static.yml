@@ -31,13 +31,31 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # The sitemap dates each page by its last commit, so the whole history is needed.
+          fetch-depth: 0
+      - name: Check the pages
+        run: |
+          node tools/check-site.mjs
+          node tools/check-analytics.mjs
+          node tools/check-build.mjs
+      - name: Build the site
+        run: node tools/build-site.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          # The built site: each page in English and in French
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Tell search engines which pages changed
+        # IndexNow passes the addresses to Bing and the engines that share its index. A failure here never fails a deployment.
+        continue-on-error: true
+        run: |
+          urls=$(grep -o '<loc>[^<]*' _site/sitemap.xml | sed 's/<loc>//' | jq -R . | jq -sc .)
+          curl -sS -m 20 -o /dev/null -w 'IndexNow answered %{http_code}\n' -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"mapletracker.ca\",\"key\":\"$(cat indexnow-key.txt)\",\"keyLocation\":\"https://mapletracker.ca/indexnow-key.txt\",\"urlList\":$urls}"

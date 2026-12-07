@@ -7,22 +7,10 @@
   <meta name="description" content="The terms that apply when you use Maple Tracker.">
   <meta name="theme-color" content="#09090b">
   <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://mapletracker.ca/terms-of-service.html">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-    (() => {
-      const requested = new URLSearchParams(window.location.search).get("lang");
-      let saved = null;
-      try { saved = localStorage.getItem("maple-tracker-language"); } catch (_) {}
-      const preferred = requested || saved || navigator.languages?.[0] || navigator.language || "en";
-      const language = preferred.toLowerCase().startsWith("fr") ? "fr" : "en";
-      document.documentElement.lang = language;
-      document.documentElement.dataset.lang = language;
-    })();
-  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="legal-page" data-page="terms" data-track-page="Website Terms Of Service">
@@ -40,8 +28,8 @@
         </nav>
         <div class="nav-actions">
           <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="language.label">
-            <button type="button" id="lang-en" data-language="en" data-track="Language" data-track-action="Selected" aria-pressed="true">EN</button>
-            <button type="button" id="lang-fr" data-language="fr" data-track="Language" data-track-action="Selected" aria-pressed="false">FR</button>
+            <a id="lang-en" data-language="en" data-track="Language" data-track-action="Selected">EN</a>
+            <a id="lang-fr" data-language="fr" data-track="Language" data-track-action="Selected">FR</a>
           </div>
           <a class="nav-cta" href="index.html#download" data-store-link data-track="Header Get The App" data-i18n="nav.cta">Get the app</a>
         </div>
@@ -96,7 +84,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js"></script>
+  <script src="site.js"></script>
   <script src="analytics.js"></script>
 </body>
 </html>

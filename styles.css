@@ -283,8 +283,12 @@ svg {
   background: rgba(255, 255, 255, 0.04);
 }
 
-.lang button {
+.lang a {
   min-width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   padding: 8px 7px;
   border: 0;
   border-radius: 10px;
@@ -298,11 +302,11 @@ svg {
   transition: background 0.2s, color 0.2s;
 }
 
-.lang button:hover {
+.lang a:hover {
   color: var(--white);
 }
 
-.lang button[aria-pressed="true"] {
+.lang a[aria-current="true"] {
   background: rgba(255, 255, 255, 0.14);
   color: var(--white);
 }
@@ -2407,7 +2411,7 @@ html[data-lang="fr"] .shot-fr {
     gap: 6px;
   }
 
-  .lang button {
+  .lang a {
     min-width: 30px;
     padding: 7px 4px;
     font-size: 0.625rem;
@@ -2795,4 +2799,25 @@ html[data-lang="fr"] .shot-fr {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Page not found */
+
+.not-found {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.not-found-links .text-link {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
