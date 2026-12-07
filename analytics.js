@@ -10,6 +10,8 @@
   const refused = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1";
   const automated = navigator.webdriver === true || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent || "");
   if (!page || !SENT_FROM.includes(window.location.hostname) || refused || automated) return;
+  // The page is about to be replaced by its version in the visitor's language, which counts the visit itself.
+  if (document.documentElement.dataset.leaving !== undefined) return;
   if (typeof window.fetch !== "function" || typeof window.crypto?.randomUUID !== "function") return;
 
   // Random, kept in memory for this page load only: never a cookie, never browser storage.

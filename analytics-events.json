@@ -2,7 +2,7 @@
   "contract": "The visit statistics mapletracker.ca sends to the PostHog project of the apps, under the apps' rule (SharedFixtures/analytics-events.json in the app repository): an event is a name and nothing else. '<Page> : Page Viewed' when a page loads, '<Page> : <Element> : <Action>' when the visitor uses an element. Every event leaves the browser with everyEvent and no other property: never the address of the page, a referrer, a language, a screen size or any text. The only thing added afterwards is the country of the connection, by PostHog, as for the apps. The identifier sent with an event is random, lives in memory for one page load and is never written to a cookie or to browser storage.",
   "readBy": ["analytics.js", "tools/check-analytics.mjs"],
   "sentFrom": ["mapletracker.ca", "www.mapletracker.ca"],
-  "notSentWhen": "The page is served from any other host (a local copy, a preview), the browser sends a Global Privacy Control or Do Not Track signal, or the browser is automated.",
+  "notSentWhen": "The page is served from any other host (a local copy, a preview), the browser sends a Global Privacy Control or Do Not Track signal, the browser is automated, or the page is being left for its version in the visitor's language.",
   "pageViewed": "Page Viewed",
   "actions": ["Clicked", "Selected", "Opened"],
   "everyEvent": { "app": "maple_tracker", "$process_person_profile": false, "platform": "web", "environment": "production" },
@@ -35,6 +35,9 @@
         { "element": "Platforms App Store", "actions": ["Clicked"] },
         { "element": "Platforms Google Play", "actions": ["Clicked"] },
         { "element": "Privacy Policy", "actions": ["Clicked"] },
+        { "element": "FAQ What It Is", "actions": ["Opened"] },
+        { "element": "FAQ Price", "actions": ["Opened"] },
+        { "element": "FAQ Days Needed", "actions": ["Opened"] },
         { "element": "FAQ Official App", "actions": ["Opened"] },
         { "element": "FAQ When To Apply", "actions": ["Opened"] },
         { "element": "FAQ Several People", "actions": ["Opened"] },
@@ -42,6 +45,7 @@
         { "element": "FAQ Location", "actions": ["Opened"] },
         { "element": "FAQ Account", "actions": ["Opened"] },
         { "element": "FAQ Export", "actions": ["Opened"] },
+        { "element": "FAQ Languages", "actions": ["Opened"] },
         { "element": "Closing App Store", "actions": ["Clicked"] },
         { "element": "Closing Google Play", "actions": ["Clicked"] }
       ]

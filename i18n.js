@@ -1,3 +1,5 @@
+// The words of the site in English and French. tools/build-site.mjs writes them into the pages it builds and
+// tools/check-site.mjs compares them with the pages; no page loads this file.
 (() => {
   const shared = {
     en: {
@@ -41,8 +43,8 @@
   const pages = {
     home: {
       en: {
-        "meta.title": "Maple Tracker",
-        "meta.description": "Maple Tracker counts days of physical presence in Canada for you and the people you track, keeps every trip in order and helps you prepare for the citizenship test. For iPhone and Android.",
+        "meta.title": "Maple Tracker – Track Your 1,095 Days to Canadian Citizenship",
+        "meta.description": "A free app that counts your days of physical presence in Canada toward citizenship, logs every trip and helps you practise for the test. For iPhone and Android.",
         "hero.new": "New",
         "hero.announce": "Now available on Android",
         "hero.lead": "Track your physical presence, keep every trip organized, and see your path to Canadian citizenship in one calm, private place.",
@@ -145,6 +147,12 @@
         "download.androidThree": "Home screen widget",
         "privacy.lead": "Maple Tracker works without an account and does not operate a server that receives your trips or your location. Backups and usage statistics are optional, and your data is never used for advertising.",
         "privacy.link": "Read the privacy policy",
+        "faq.whatQuestion": "What is Maple Tracker?",
+        "faq.whatAnswer": "Maple Tracker is a free app for iPhone and Android that counts your days of physical presence in Canada toward citizenship. It keeps a log of your trips outside Canada, offers 170 practice questions for the citizenship test and generates a PDF report of your count. It is made in Canada by an independent developer and is not affiliated with IRCC.",
+        "faq.priceQuestion": "Is Maple Tracker free?",
+        "faq.priceAnswer": "Yes. Maple Tracker is free on the App Store and on Google Play, and you do not need an account to use it.",
+        "faq.daysQuestion": "How many days do I need to apply for Canadian citizenship?",
+        "faq.daysAnswer": "You need at least 1,095 days of physical presence in Canada during the five years before you apply. Each day spent in Canada as a temporary resident or protected person before you became a permanent resident counts as half a day, up to 365 days. Maple Tracker estimates this total from your dates and trips.",
         "faq.oneQuestion": "Is Maple Tracker an official IRCC app?",
         "faq.oneAnswer": "No. Maple Tracker is an independent personal tracking tool and is not affiliated with the Government of Canada. Always verify your eligibility and dates with IRCC before applying.",
         "faq.twoQuestion": "Does Maple Tracker tell me when I can apply?",
@@ -159,6 +167,8 @@
         "faq.fiveAnswer": "No. You can begin tracking without providing a name, email address or immigration documents.",
         "faq.sixQuestion": "Can I export my information?",
         "faq.sixAnswer": "Yes. Maple Tracker generates a PDF summary of a person’s residency timeline, trips and current count, with their name on it, in English and French.",
+        "faq.languagesQuestion": "Which languages does Maple Tracker support?",
+        "faq.languagesAnswer": "Maple Tracker is available in 14 languages: English, French, Spanish, Portuguese, German, Italian, Greek, Russian, Ukrainian, Arabic, Punjabi, Simplified Chinese, Japanese and Korean.",
         "closing.body": "A clearer view of your path to Canadian citizenship, on iPhone and Android.",
         "hero.title": "Know exactly<br><em>where you stand.</em>",
         "hero.peopleLabel": "Profiles",
@@ -186,8 +196,8 @@
         "closing.title": "Make every day<br><em>count.</em>"
       },
       fr: {
-        "meta.title": "Maple Tracker",
-        "meta.description": "Maple Tracker compte les jours de présence physique au Canada pour vous et les personnes que vous suivez, garde chaque voyage en ordre et vous aide à préparer l’examen de citoyenneté. Pour iPhone et Android.",
+        "meta.title": "Maple Tracker – Vos 1 095 jours vers la citoyenneté canadienne",
+        "meta.description": "Une application gratuite qui compte vos jours de présence physique au Canada pour la citoyenneté, consigne chaque voyage et vous aide à préparer l’examen. Pour iPhone et Android.",
         "hero.new": "Nouveau",
         "hero.announce": "Maintenant offert sur Android",
         "hero.lead": "Suivez votre présence physique, gardez chaque voyage bien organisé et visualisez votre parcours vers la citoyenneté canadienne dans un seul endroit calme et privé.",
@@ -290,6 +300,12 @@
         "download.androidThree": "Widget d’écran d’accueil",
         "privacy.lead": "Maple Tracker fonctionne sans compte et n’exploite aucun serveur qui reçoit vos voyages ou votre localisation. Les sauvegardes et les statistiques d’utilisation sont facultatives, et vos données ne servent jamais à la publicité.",
         "privacy.link": "Lire la politique de confidentialité",
+        "faq.whatQuestion": "Qu’est-ce que Maple Tracker?",
+        "faq.whatAnswer": "Maple Tracker est une application gratuite pour iPhone et Android qui compte vos jours de présence physique au Canada en vue de la citoyenneté. Elle tient le journal de vos voyages hors du Canada, propose 170 questions pour vous exercer à l’examen de citoyenneté et génère un rapport PDF de votre total. Elle est conçue au Canada par un développeur indépendant et n’est pas affiliée à IRCC.",
+        "faq.priceQuestion": "Maple Tracker est-elle gratuite?",
+        "faq.priceAnswer": "Oui. Maple Tracker est gratuite dans l’App Store et sur Google Play, et vous n’avez pas besoin de compte pour l’utiliser.",
+        "faq.daysQuestion": "Combien de jours faut-il pour demander la citoyenneté canadienne?",
+        "faq.daysAnswer": "Il faut au moins 1 095 jours de présence physique au Canada au cours des cinq années précédant la demande. Chaque jour passé au Canada comme résident temporaire ou personne protégée avant de devenir résident permanent compte pour une demi-journée, jusqu’à concurrence de 365 jours. Maple Tracker estime ce total à partir de vos dates et de vos voyages.",
         "faq.oneQuestion": "Maple Tracker est-elle une application officielle d’IRCC?",
         "faq.oneAnswer": "Non. Maple Tracker est un outil personnel indépendant qui n’est pas affilié au gouvernement du Canada. Vérifiez toujours votre admissibilité et vos dates auprès d’IRCC avant de présenter une demande.",
         "faq.twoQuestion": "Maple Tracker m’indique-t-elle quand je peux présenter une demande?",
@@ -304,6 +320,8 @@
         "faq.fiveAnswer": "Non. Vous pouvez commencer le suivi sans fournir de nom, d’adresse courriel ni de documents d’immigration.",
         "faq.sixQuestion": "Puis-je exporter mes renseignements?",
         "faq.sixAnswer": "Oui. Maple Tracker génère un résumé PDF du parcours de résidence, des voyages et du total actuel d’une personne, à son nom, en français et en anglais.",
+        "faq.languagesQuestion": "Dans quelles langues Maple Tracker est-elle offerte?",
+        "faq.languagesAnswer": "Maple Tracker est offerte en 14 langues : français, anglais, espagnol, portugais, allemand, italien, grec, russe, ukrainien, arabe, pendjabi, chinois simplifié, japonais et coréen.",
         "closing.body": "Une vision plus claire de votre parcours vers la citoyenneté canadienne, sur iPhone et Android.",
         "hero.title": "Sachez exactement<br><em>où vous en êtes.</em>",
         "hero.peopleLabel": "Profils",
@@ -481,77 +499,5 @@
     }
   };
 
-  const STORES = {
-    ios: "https://apps.apple.com/ca/app/maple-tracker/id6758927692",
-    android: "https://play.google.com/store/apps/details?id=com.axeltringa.mapletracker"
-  };
-
-  const normalizeLanguage = value => value && value.toLowerCase().startsWith("fr") ? "fr" : "en";
-  const initialLanguage = normalizeLanguage(document.documentElement.dataset.lang || "en");
-  const page = document.body?.dataset.page || "home";
-
-  function updateInternalLinks(language) {
-    document.querySelectorAll("a[href]").forEach(link => {
-      const href = link.getAttribute("href");
-      if (!href || !/^(index|privacy-policy|terms-of-service)\.html/.test(href)) return;
-      const url = new URL(href, window.location.href);
-      url.searchParams.set("lang", language);
-      link.setAttribute("href", `${url.pathname.split("/").pop()}${url.search}${url.hash}`);
-    });
-  }
-
-  function applyLanguage(language, { persist = false, updateUrl = false } = {}) {
-    const locale = normalizeLanguage(language);
-    const copy = { ...shared[locale], ...(pages[page]?.[locale] || {}) };
-
-    document.documentElement.lang = locale;
-    document.documentElement.dataset.lang = locale;
-    document.title = copy["meta.title"] || document.title;
-
-    const description = document.querySelector('meta[name="description"]');
-    if (description && copy["meta.description"]) description.content = copy["meta.description"];
-
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-      const value = copy[element.dataset.i18n];
-      if (value !== undefined) element.textContent = value;
-    });
-    document.querySelectorAll("[data-i18n-html]").forEach(element => {
-      const value = copy[element.dataset.i18nHtml];
-      if (value !== undefined) element.innerHTML = value;
-    });
-    document.querySelectorAll("[data-i18n-aria-label]").forEach(element => {
-      const value = copy[element.dataset.i18nAriaLabel];
-      if (value !== undefined) element.setAttribute("aria-label", value);
-    });
-
-    document.querySelectorAll("[data-language]").forEach(button => {
-      button.setAttribute("aria-pressed", String(button.dataset.language === locale));
-    });
-
-    updateInternalLinks(locale);
-
-    if (persist) {
-      try { localStorage.setItem("maple-tracker-language", locale); } catch (_) {}
-    }
-    if (updateUrl) {
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", locale);
-        window.history.replaceState({}, "", url);
-      } catch (_) {}
-    }
-  }
-
-  function pointStoreLinksAtThisDevice() {
-    const agent = navigator.userAgent || "";
-    const store = /android/i.test(agent) ? STORES.android : /iphone|ipad|ipod/i.test(agent) ? STORES.ios : null;
-    if (!store) return;
-    document.querySelectorAll("[data-store-link]").forEach(link => link.setAttribute("href", store));
-  }
-
-  applyLanguage(initialLanguage);
-  pointStoreLinksAtThisDevice();
-  document.querySelectorAll("[data-language]").forEach(button => {
-    button.addEventListener("click", () => applyLanguage(button.dataset.language, { persist: true, updateUrl: true }));
-  });
+  if (typeof module !== "undefined") module.exports = { shared, pages };
 })();
