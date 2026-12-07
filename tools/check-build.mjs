@@ -66,6 +66,12 @@ try {
             const faq = JSON.parse(json)["@graph"].find(node => node["@type"] === "FAQPage").mainEntity;
             const shown = (html.match(/<details\b/g) ?? []).length;
             if (faq.length !== shown) problems.push(`${where}: ${shown} questions on the page, ${faq.length} in the structured data`);
+            // What the markup says must also be readable on the page.
+            const visible = decode(html.replace(/<script[\s\S]*?<\/script>/g, ""));
+            const app = JSON.parse(json)["@graph"].find(node => node["@type"] === "MobileApplication");
+            for (const text of [app.description, ...app.softwareRequirements, ...faq.flatMap(entry => [entry.name, entry.acceptedAnswer.text])]) {
+              if (!visible.includes(text)) problems.push(`${where}: the structured data says "${text.slice(0, 50)}…", which the page does not show`);
+            }
           }
         } catch (error) {
           problems.push(`${where}: structured data does not parse (${error.message})`);

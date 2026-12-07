@@ -36,6 +36,7 @@
         { "element": "Platforms Google Play", "actions": ["Clicked"] },
         { "element": "Privacy Policy", "actions": ["Clicked"] },
         { "element": "FAQ What It Is", "actions": ["Opened"] },
+        { "element": "FAQ Price", "actions": ["Opened"] },
         { "element": "FAQ Days Needed", "actions": ["Opened"] },
         { "element": "FAQ Official App", "actions": ["Opened"] },
         { "element": "FAQ When To Apply", "actions": ["Opened"] },

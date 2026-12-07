@@ -32,7 +32,8 @@ const LABELS = {
 const { shared, pages } = loadDictionaries(join(root, "i18n.js"));
 const escapeText = value => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escapeAttribute = value => escapeText(value).replace(/"/g, "&quot;");
-const plain = value => value.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+// Plain text of some words, keeping the non-breaking spaces French puts inside numbers.
+const plain = value => value.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/[ \t\r\n]+/g, " ").trim();
 const address = (language, file) => `${SITE}/${LANGUAGES[language].folder}${file === "index.html" ? "" : file}`;
 
 // The end of the element whose content starts at contentStart, as in tools/check-site.mjs.
@@ -106,10 +107,13 @@ function structuredData(page, language, source, copy) {
       "@id": `${SITE}/#app`,
       name: "Maple Tracker",
       url,
-      description: copy["meta.description"],
+      // Search engines ask that what the markup says can also be read on the page: this is the first answer of its FAQ.
+      description: plain(copy["faq.whatAnswer"]),
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "iOS, Android",
       softwareRequirements: [copy["download.iosReq"], copy["download.androidReq"]],
+      // Free on both stores, as the page's FAQ says.
+      offers: { "@type": "Offer", price: "0", priceCurrency: "CAD" },
       installUrl: [apple, google],
       sameAs: [apple, google],
       image: `${SITE}/app-icon.png`,
