@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "anti-slop": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/miqdadbadjuber/anti-slop.git",
+        "ref": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "antislop@anti-slop": true
+  }
+}

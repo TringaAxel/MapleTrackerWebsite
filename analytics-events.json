@@ -18,6 +18,7 @@
     { "element": "Header FAQ", "actions": ["Clicked"] },
     { "element": "Header Get The App", "actions": ["Clicked"] },
     { "element": "Language", "actions": ["Selected"] },
+    { "element": "Theme", "actions": ["Selected"] },
     { "element": "Footer App Store", "actions": ["Clicked"] },
     { "element": "Footer Google Play", "actions": ["Clicked"] },
     { "element": "Footer Privacy Policy", "actions": ["Clicked"] },
@@ -29,7 +30,6 @@
       "page": "Website Home",
       "file": "index.html",
       "events": [
-        { "element": "Hero Android Announcement", "actions": ["Clicked"] },
         { "element": "Hero App Store", "actions": ["Clicked"] },
         { "element": "Hero Google Play", "actions": ["Clicked"] },
         { "element": "Platforms App Store", "actions": ["Clicked"] },
