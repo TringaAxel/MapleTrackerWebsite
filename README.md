@@ -27,3 +27,7 @@ node tools/check-build.mjs      # the built site is complete in both languages
 ## Links from the apps and the stores
 
 `?lang=fr` and `?lang=en` on any page still open that page in the language asked for, as the apps and store listings link that way.
+
+## Claude Code
+
+`.claude/settings.json` turns on the [antislop](https://github.com/miqdadbadjuber/anti-slop) plugin for anyone who opens this repository in Claude Code: rules against generic design, copy and code comments, and a WCAG contrast checker. It is pinned to the commit that was reviewed (`aff9f88`, version 4.1.0), so a new release only arrives when that `ref` is changed here.
