@@ -16,6 +16,8 @@ node tools/build-site.mjs
 python3 -m http.server 8000 --directory _site
 ```
 
+`DESIGN.md` sets out the look of the site (palette, type, the two themes, motion) and why each choice was made.
+
 ## Checks
 
 ```sh
