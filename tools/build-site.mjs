@@ -231,7 +231,9 @@ const LANGUAGE_SCRIPT = `  <script>
       const wanted = asked === "fr" || asked === "en" ? asked : page === "fr" || (saved || browser) === "fr" ? "fr" : "en";
       const cut = location.pathname.lastIndexOf("/") + 1;
       const folder = location.pathname.slice(0, cut);
-      const file = location.pathname.slice(cut);
+      // Empty path segments (e.g. "/" or "/fr/") need an explicit index file on hosts
+      // that do not map directories to index.html.
+      const file = location.pathname.slice(cut) || "index.html";
       if (wanted !== page) {
         document.documentElement.dataset.leaving = "";
         location.replace((wanted === "fr" ? folder + "fr/" : folder.replace(/fr\\/$/, "")) + file + location.hash);
