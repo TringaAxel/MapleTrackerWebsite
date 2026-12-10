@@ -120,7 +120,8 @@ try {
       if (actual !== expected) problems.push(where + ": wrong " + tag);
     }
     if ((html.match(/<h1\b/g) ?? []).length !== 1) problems.push(where + ": expected exactly one h1");
-    if (/\bdata-track-page=|\bdata-page=/.test(html)) problems.push(where + ": article must not be tracked as an analytics page");
+    if (/\bdata-page=/.test(html)) problems.push(where + ": article must not carry the template data-page");
+    if (!html.includes(`<body class="legal-page article-page" data-track-page="${article.trackPage}">`)) problems.push(where + ": data-track-page is not " + article.trackPage);
     if (available.length > 1 && !/const page = document\.documentElement\.lang/.test(html)) problems.push(where + ": missing language redirect script for its counterpart");
     if (available.length === 1 && (alternates.some(([code]) => code === "en" || code === "x-default") || (language === "fr" && alternates.some(([, href]) => href === SITE + "/" + article.slug)))) problems.push(where + ": points to a nonexistent English article");
     if ((html.match(/<script type="application\/ld\+json">/g) ?? []).length !== 1) problems.push(where + ": expected one JSON-LD block");

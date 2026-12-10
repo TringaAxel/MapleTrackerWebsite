@@ -311,7 +311,7 @@ function buildArticle(article, language) {
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeText(meta.title)}</title>`);
   html = replaceOnce(html, /  <meta name="description" content="[^"]*">\n/, `  <meta name="description" content="${escapeAttribute(meta.description)}">\n${articleHeadTags(article, language, meta, body)}`);
   html = replaceOnce(html, /  <link rel="stylesheet" href="styles\.css">\n/, `${Object.keys(article.languages).length > 1 ? LANGUAGE_SCRIPT : ""}  <link rel="stylesheet" href="styles.css">\n`);
-  html = replaceOnce(html, /<body class="legal-page" data-page="privacy" data-track-page="Website Privacy Policy">/, `<body class="legal-page article-page">`);
+  html = replaceOnce(html, /<body class="legal-page" data-page="privacy" data-track-page="Website Privacy Policy">/, `<body class="legal-page article-page" data-track-page="${escapeAttribute(article.trackPage)}">`);
   html = replaceOnce(html, /<main id="main">[\s\S]*?<\/main>/, `<main id="main">\n    <section class="legal-hero"><div class="shell"><p class="eyebrow">Maple Tracker</p><h1>${heading}</h1></div></section>\n    <div class="shell legal-content article-content">${content}</div>\n  </main>`);
 
   const available = Object.keys(article.languages);

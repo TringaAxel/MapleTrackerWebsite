@@ -1,6 +1,7 @@
 export const ARTICLES = [
   {
     slug: "maple-tracker-vs-mapletrackdays",
+    trackPage: "Website Maple Tracker vs MapleTrackDays",
     languages: {
       en: {
         source: "articles/maple-tracker-vs-mapletrackdays.en.html",
@@ -16,6 +17,7 @@ export const ARTICLES = [
   },
   {
     slug: "calcul-presence-effective-citoyennete",
+    trackPage: "Website Presence Guide",
     languages: {
       fr: {
         source: "articles/calcul-presence-effective-citoyennete.fr.html",
