@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Maple Tracker – Track Your 1,095 Days to Canadian Citizenship</title>
-  <meta name="description" content="A free app that counts your days of physical presence in Canada toward citizenship, logs every trip and helps you practise for the test. For iPhone and Android.">
+  <title>Maple Tracker – Track 1,095 Days to Canadian Citizenship</title>
+  <meta name="description" content="A free app that counts your days of physical presence in Canada toward citizenship, logs every trip and helps you practise for the test. iPhone and Android.">
   <meta name="theme-color" content="#09090b">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <meta name="apple-itunes-app" content="app-id=6758927692">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(() => { let theme; try { theme = localStorage.getItem("maple-tracker-theme"); } catch (_) {} if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; document.documentElement.dataset.theme = theme; })();</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home" data-track-page="Website Home">
@@ -20,7 +21,7 @@
   <header class="site-header">
     <div class="shell">
       <div class="nav">
-        <a class="brand" href="index.html" aria-label="Maple Tracker home" data-i18n-aria-label="nav.home"><img src="app-icon-128.png" width="34" height="34" alt=""><span>Maple Tracker</span></a>
+        <a class="brand" href="index.html" aria-label="Maple Tracker home" data-i18n-aria-label="nav.home"><img src="app-icon-128.png" width="34" height="34" alt="Maple Tracker"><span>Maple Tracker</span></a>
         <nav class="nav-links" aria-label="Primary navigation" data-i18n-aria-label="nav.label">
           <a href="#features" data-track="Header Features" data-i18n="nav.features">Features</a>
           <a href="#how" data-track="Header How It Works" data-i18n="nav.how">How it works</a>
@@ -32,6 +33,7 @@
             <a id="lang-en" data-language="en" data-track="Language" data-track-action="Selected">EN</a>
             <a id="lang-fr" data-language="fr" data-track="Language" data-track-action="Selected">FR</a>
           </div>
+          <button type="button" class="theme-toggle" hidden data-theme-toggle aria-pressed="false" aria-label="Light theme" data-i18n-aria-label="theme.light" data-track="Theme" data-track-action="Selected"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
           <a class="nav-cta" href="#download" data-store-link data-track="Header Get The App" data-i18n="nav.cta">Get the app</a>
         </div>
       </div>
@@ -42,11 +44,6 @@
     <section class="hero">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <a class="announce" href="https://play.google.com/store/apps/details?id=com.axeltringa.mapletracker" data-track="Hero Android Announcement">
-            <span class="announce-tag" data-i18n="hero.new">New</span>
-            <span data-i18n="hero.announce">Now available on Android</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
-          </a>
           <h1 data-i18n-html="hero.title">Know exactly<br><em>where you stand.</em></h1>
           <p class="hero-lead" data-i18n="hero.lead">Track your physical presence, keep every trip organized, and see your path to Canadian citizenship in one calm, private place.</p>
           <div class="store-row">
@@ -60,8 +57,8 @@
           <div class="rings" aria-hidden="true"></div>
           <div class="phone">
             <div class="phone-screen">
-              <img class="shot-en" src="screens/dashboard-en-dark.webp" width="660" height="1435" alt="Maple Tracker dashboard for Camille: a maple leaf filled to 816 of 1,095 days present, not yet eligible, estimated date September 10, 2027, 279 days remaining">
-              <img class="shot-fr" src="screens/dashboard-fr-dark.webp" width="660" height="1435" alt="Tableau de bord de Maple Tracker pour Camille : une feuille d’érable remplie jusqu’à 816 jours de présence sur 1 095, pas encore admissible, date estimée du 10 septembre 2027, 279 jours restants">
+              <img class="shot-en" src="screens/dashboard-en-dark.webp" width="660" height="1435" fetchpriority="high" alt="Maple Tracker dashboard for Camille: a maple leaf filled to 816 of 1,095 days present, not yet eligible, estimated date September 10, 2027, 279 days remaining">
+              <img class="shot-fr" src="screens/dashboard-fr-dark.webp" width="660" height="1435" fetchpriority="high" alt="Tableau de bord de Maple Tracker pour Camille : une feuille d’érable remplie jusqu’à 816 jours de présence sur 1 095, pas encore admissible, date estimée du 10 septembre 2027, 279 jours restants">
             </div>
           </div>
           <div class="float float-people" aria-hidden="true">
@@ -295,7 +292,7 @@
               <p data-i18n="features.reportBody">Export a person’s presence summary and travel history as a PDF with their name on it, in English and French, and share it from your phone.</p>
             </div>
             <div class="sheet" aria-hidden="true">
-              <div class="sheet-brand"><img src="app-icon-128.png" width="22" height="22" alt=""><strong data-i18n="ui.reportTitle">Presence report</strong><span>PDF</span></div>
+              <div class="sheet-brand"><img src="app-icon-128.png" width="22" height="22" alt="Maple Tracker"><strong data-i18n="ui.reportTitle">Presence report</strong><span>PDF</span></div>
               <div class="sheet-row"><span data-i18n="ui.reportCredit">Credit before PR</span><b>365</b></div>
               <div class="sheet-row"><span data-i18n="ui.away">Days outside Canada</span><b>60</b></div>
               <div class="sheet-row"><span data-i18n="ui.reportTrips">Trips</span><b>2</b></div>
@@ -417,7 +414,7 @@
           </article>
           <article class="tile platform reveal">
             <span class="platform-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.6 2.9v18.2L12.5 12z"/><path d="M4.9 2.2l8.5 8.9 2.5-2.6z"/><path d="M4.9 21.8l8.5-8.9 2.5 2.6z"/><path d="M16.9 9.1l3.9 2.2c.6.4.6 1 0 1.4l-3.9 2.2-2.7-2.9z"/></svg></span>
-            <div class="platform-head"><h3>Android <span class="announce-tag" data-i18n="hero.new">New</span></h3><p data-i18n="download.androidReq">Requires Android 9 or later</p></div>
+            <div class="platform-head"><h3>Android</h3><p data-i18n="download.androidReq">Requires Android 9 or later</p></div>
             <ul class="checks">
               <li><span class="check"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span data-i18n="download.androidOne">Records stored on your device</span></li>
               <li><span class="check"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span data-i18n="download.androidTwo">Back up and restore with a file you control</span></li>
@@ -473,7 +470,7 @@
 
     <section class="closing paper">
       <div class="shell closing-inner reveal">
-        <img class="closing-icon" src="app-icon-128.png" width="76" height="76" alt="">
+        <img class="closing-icon" src="app-icon-128.png" width="76" height="76" alt="Maple Tracker">
         <h2 data-i18n-html="closing.title">Make every day<br><em>count.</em></h2>
         <p data-i18n="closing.body">A clearer view of your path to Canadian citizenship, on iPhone and Android.</p>
         <div class="store-row">
@@ -487,7 +484,7 @@
   <footer class="site-footer">
     <div class="shell footer-top">
       <div class="footer-about">
-        <a class="brand" href="index.html"><img src="app-icon-128.png" width="34" height="34" alt=""><span>Maple Tracker</span></a>
+        <a class="brand" href="index.html" aria-label="Maple Tracker home" data-i18n-aria-label="nav.home"><img src="app-icon-128.png" width="34" height="34" alt="Maple Tracker"><span>Maple Tracker</span></a>
         <p data-i18n="footer.tagline">Independent presence tracking for Canadian citizenship, on iPhone and Android.</p>
       </div>
       <div class="footer-col">
@@ -499,6 +496,8 @@
         <h2 data-i18n="footer.infoTitle">Information</h2>
         <a href="privacy-policy.html" data-track="Footer Privacy Policy" data-i18n="footer.privacy">Privacy policy</a>
         <a href="terms-of-service.html" data-track="Footer Terms Of Service" data-i18n="footer.terms">Terms of service</a>
+        <a href="maple-tracker-vs-mapletrackdays" data-i18n="footer.compare">Maple Tracker vs MapleTrackDays</a>
+        <a href="fr/calcul-presence-effective-citoyennete" data-only-lang="fr" data-i18n="footer.guide">Guide (in French): counting your 1,095 days</a>
         <a href="mailto:axel@mapletracker.ca" data-track="Footer Email">axel@mapletracker.ca</a>
       </div>
     </div>

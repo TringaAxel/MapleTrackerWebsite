@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Page not found — Maple Tracker</title>
+  <title>Page not found | Maple Tracker</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#09090b">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" href="/favicon.png" type="image/png">
+  <script>(() => { let theme; try { theme = localStorage.getItem("maple-tracker-theme"); } catch (_) {} if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; document.documentElement.dataset.theme = theme; })();</script>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>

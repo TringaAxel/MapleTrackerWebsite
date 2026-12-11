@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Privacy Policy — Maple Tracker</title>
-  <meta name="description" content="How Maple Tracker handles your information.">
+  <title>Privacy Policy | Maple Tracker for iPhone and Android</title>
+  <meta name="description" content="How Maple Tracker handles your information: what stays on your phone, what is optional, and which services the iPhone and Android apps and this website use.">
   <meta name="theme-color" content="#09090b">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(() => { let theme; try { theme = localStorage.getItem("maple-tracker-theme"); } catch (_) {} if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; document.documentElement.dataset.theme = theme; })();</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="legal-page" data-page="privacy" data-track-page="Website Privacy Policy">
@@ -19,7 +20,7 @@
   <header class="site-header">
     <div class="shell">
       <div class="nav">
-        <a class="brand" href="index.html" aria-label="Maple Tracker home" data-i18n-aria-label="nav.home"><img src="app-icon-128.png" width="34" height="34" alt=""><span>Maple Tracker</span></a>
+        <a class="brand" href="index.html" aria-label="Maple Tracker home" data-i18n-aria-label="nav.home"><img src="app-icon-128.png" width="34" height="34" alt="Maple Tracker"><span>Maple Tracker</span></a>
         <nav class="nav-links" aria-label="Primary navigation" data-i18n-aria-label="nav.label">
           <a href="index.html#features" data-track="Header Features" data-i18n="nav.features">Features</a>
           <a href="index.html#how" data-track="Header How It Works" data-i18n="nav.how">How it works</a>
@@ -31,6 +32,7 @@
             <a id="lang-en" data-language="en" data-track="Language" data-track-action="Selected">EN</a>
             <a id="lang-fr" data-language="fr" data-track="Language" data-track-action="Selected">FR</a>
           </div>
+          <button type="button" class="theme-toggle" hidden data-theme-toggle aria-pressed="false" aria-label="Light theme" data-i18n-aria-label="theme.light" data-track="Theme" data-track-action="Selected"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
           <a class="nav-cta" href="index.html#download" data-store-link data-track="Header Get The App" data-i18n="nav.cta">Get the app</a>
         </div>
       </div>
@@ -63,7 +65,7 @@
   <footer class="site-footer">
     <div class="shell footer-top">
       <div class="footer-about">
-        <a class="brand" href="index.html"><img src="app-icon-128.png" width="34" height="34" alt=""><span>Maple Tracker</span></a>
+        <a class="brand" href="index.html" aria-label="Maple Tracker home" data-i18n-aria-label="nav.home"><img src="app-icon-128.png" width="34" height="34" alt="Maple Tracker"><span>Maple Tracker</span></a>
         <p data-i18n="footer.tagline">Independent presence tracking for Canadian citizenship, on iPhone and Android.</p>
       </div>
       <div class="footer-col">
@@ -75,6 +77,8 @@
         <h2 data-i18n="footer.infoTitle">Information</h2>
         <a href="privacy-policy.html" data-track="Footer Privacy Policy" data-i18n="footer.privacy">Privacy policy</a>
         <a href="terms-of-service.html" data-track="Footer Terms Of Service" data-i18n="footer.terms">Terms of service</a>
+        <a href="maple-tracker-vs-mapletrackdays" data-i18n="footer.compare">Maple Tracker vs MapleTrackDays</a>
+        <a href="fr/calcul-presence-effective-citoyennete" data-only-lang="fr" data-i18n="footer.guide">Guide (in French): counting your 1,095 days</a>
         <a href="mailto:axel@mapletracker.ca" data-track="Footer Email">axel@mapletracker.ca</a>
       </div>
     </div>
