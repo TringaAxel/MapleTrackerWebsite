@@ -35,8 +35,11 @@ try {
       if (!html.includes(`<html lang="${language}"`)) problems.push(`${where}: <html> is not in "${language}"`);
       if (decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "") !== copy["meta.title"]) problems.push(`${where}: wrong <title>`);
       if (decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "") !== copy["meta.description"]) problems.push(`${where}: wrong description`);
-      if ([...copy["meta.title"]].length > 65) problems.push(`${where}: the title is longer than 65 characters, so search results cut it`);
-      if ([...copy["meta.description"]].length > 180) problems.push(`${where}: the description is longer than 180 characters`);
+      // The lengths search engines show in full, and that their site audits ask for.
+      const titleLength = [...copy["meta.title"]].length;
+      const descriptionLength = [...copy["meta.description"]].length;
+      if (titleLength < 30 || titleLength > 60) problems.push(`${where}: the title has ${titleLength} characters, outside 30 to 60`);
+      if (descriptionLength < 70 || descriptionLength > 160) problems.push(`${where}: the description has ${descriptionLength} characters, outside 70 to 160`);
 
       const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]*)">/g)].map(([, href]) => href);
       if (canonical.length !== 1 || canonical[0] !== url) problems.push(`${where}: canonical is ${JSON.stringify(canonical)}, expected ${url}`);
@@ -49,7 +52,7 @@ try {
       if (/data-i18n/.test(html)) problems.push(`${where}: a key was left in the page`);
       if (new RegExp(`class="shot-${other}"`).test(html)) problems.push(`${where}: holds a screenshot of the other language`);
       if ((html.match(/<h1\b/g) ?? []).length !== 1) problems.push(`${where}: a page needs exactly one <h1>`);
-      for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(tag)) problems.push(`${where}: an image has no alt text`);
+      for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="[^"]/.test(tag)) problems.push(`${where}: an image has no alt text`);
 
       // Words that only this language has must be in the page as text, without a script.
       const sample = page === "home" ? copy["hero.lead"] : copy["legal.updated"];
