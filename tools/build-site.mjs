@@ -299,9 +299,8 @@ function buildArticle(article, language) {
   if (!meta) return;
   const template = readFileSync(join(root, PAGES.privacy), "utf8");
   const body = readFileSync(join(root, meta.source), "utf8").trim();
-  const heading = body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
-  if (!heading) throw new Error(`${meta.source}: article body needs one h1`);
-  const content = body.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/i, "");
+  // An article brings its own bands, from its opening to its closing: the template gives it the header and the footer.
+  if ((body.match(/<h1\b/gi) ?? []).length !== 1) throw new Error(`${meta.source}: article body needs one h1`);
   const copy = { ...shared[language], ...pages.privacy[language] };
   const replaceOnce = (html, pattern, replacement) => {
     if (!pattern.test(html)) throw new Error(`${meta.source}: cannot find ${pattern}`);
@@ -314,7 +313,7 @@ function buildArticle(article, language) {
   html = replaceOnce(html, /  <meta name="description" content="[^"]*">\n/, `  <meta name="description" content="${escapeAttribute(meta.description)}">\n${articleHeadTags(article, language, meta, body)}`);
   html = replaceOnce(html, /  <link rel="stylesheet" href="styles\.css">\n/, `${Object.keys(article.languages).length > 1 ? LANGUAGE_SCRIPT : ""}  <link rel="stylesheet" href="styles.css">\n`);
   html = replaceOnce(html, /<body class="legal-page" data-page="privacy" data-track-page="Website Privacy Policy">/, `<body class="legal-page article-page" data-track-page="${escapeAttribute(article.trackPage)}">`);
-  html = replaceOnce(html, /<main id="main">[\s\S]*?<\/main>/, `<main id="main">\n    <section class="legal-hero"><div class="shell"><p class="eyebrow">Maple Tracker</p><h1>${heading}</h1></div></section>\n    <div class="shell legal-content article-content">${content}</div>\n  </main>`);
+  html = replaceOnce(html, /<main id="main">[\s\S]*?<\/main>/, () => `<main id="main">\n${body}\n  </main>`);
 
   const available = Object.keys(article.languages);
   html = html.replace(/^[ \t]*<a\b[^>]*\bdata-only-lang="([^"]+)"[^>]*>[\s\S]*?<\/a>\r?\n/gm, (whole, only) => language === only ? whole.replace(/\sdata-only-lang="[^"]+"/, "") : "");
