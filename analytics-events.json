@@ -51,6 +51,8 @@
       ]
     },
     { "page": "Website Privacy Policy", "file": "privacy-policy.html", "events": [] },
-    { "page": "Website Terms Of Service", "file": "terms-of-service.html", "events": [] }
+    { "page": "Website Terms Of Service", "file": "terms-of-service.html", "events": [] },
+    { "page": "Website Maple Tracker vs MapleTrackDays", "article": "maple-tracker-vs-mapletrackdays", "events": [] },
+    { "page": "Website Presence Guide", "article": "calcul-presence-effective-citoyennete", "events": [] }
   ]
 }

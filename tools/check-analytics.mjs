@@ -3,9 +3,12 @@
 // catalog, every event of the catalog is wired in its page, and the script sends what the catalog says.
 // Run from the repository root: node tools/check-analytics.mjs
 
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ARTICLES } from "./articles.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = file => readFileSync(join(root, file), "utf8");
@@ -34,18 +37,44 @@ for (const { element, actions } of [...catalog.everyPage, ...catalog.pages.flatM
   for (const action of actions) if (!catalog.actions.includes(action)) problems.push(`catalog: "${element}" uses the unknown action "${action}"`);
 }
 
-for (const { page, file, events } of catalog.pages) {
+// An article is not a source page: it is assembled by the build, so it is checked in the built site, in each language.
+const built = mkdtempSync(join(tmpdir(), "maple-analytics-"));
+execFileSync(process.execPath, [join(root, "tools/build-site.mjs"), built], { cwd: root, stdio: ["ignore", "ignore", "inherit"] });
+
+const checked = [];
+for (const entry of catalog.pages) {
+  const { page, file, article: slug, events } = entry;
   if (!NAME.test(page)) problems.push(`catalog: "${page}" is not a plain name`);
-  const html = read(file);
+  if ((file === undefined) === (slug === undefined)) problems.push(`catalog: "${page}" must name exactly one of "file" and "article"`);
+  if (file !== undefined) {
+    checked.push({ page, events, where: file, html: read(file), script: /<script src="analytics\.js"><\/script>/ });
+    continue;
+  }
+  const article = ARTICLES.find(item => item.slug === slug);
+  if (!article) { problems.push(`catalog: "${page}" names the unknown article "${slug}"`); continue; }
+  if (article.trackPage !== page) problems.push(`tools/articles.mjs: "${slug}" is tracked as "${article.trackPage}", the catalog says "${page}"`);
+  for (const language of Object.keys(article.languages)) {
+    const prefix = language === "en" ? "" : "fr/";
+    const path = join(built, prefix, `${slug}.html`);
+    checked.push({ page, events, where: `${prefix}${slug}.html`, html: readFileSync(path, "utf8"),
+      script: new RegExp(`<script src="${language === "en" ? "" : "\\.\\./"}analytics\\.js"><\\/script>`) });
+  }
+}
+for (const article of ARTICLES) {
+  if (!catalog.pages.some(entry => entry.article === article.slug)) problems.push(`tools/articles.mjs: "${article.slug}" has no entry in analytics-events.json`);
+}
+
+for (const { page, events, where, html, script: scriptTag } of checked) {
   const declared = html.match(/<body[^>]*\bdata-track-page="([^"]*)"/)?.[1];
-  if (declared !== page) problems.push(`${file}: data-track-page is "${declared}", expected "${page}"`);
-  if (!/<script src="analytics\.js"><\/script>/.test(html)) problems.push(`${file}: analytics.js is not loaded`);
+  if (declared !== page) problems.push(`${where}: data-track-page is "${declared}", expected "${page}"`);
+  if (!scriptTag.test(html)) problems.push(`${where}: analytics.js is not loaded`);
 
   const wanted = new Set(expected([...catalog.everyPage, ...events]));
   const wired = wiredEvents(html);
-  for (const event of new Set(wired)) if (!wanted.has(event)) problems.push(`${file}: "${event}" is not in the catalog`);
-  for (const event of wanted) if (!wired.includes(event)) problems.push(`${file}: "${event}" is in the catalog but no element sends it`);
+  for (const event of new Set(wired)) if (!wanted.has(event)) problems.push(`${where}: "${event}" is not in the catalog`);
+  for (const event of wanted) if (!wired.includes(event)) problems.push(`${where}: "${event}" is in the catalog but no element sends it`);
 }
+rmSync(built, { recursive: true, force: true });
 
 const everyEvent = script.match(/const EVERY_EVENT = (\{[^}]*\});/)?.[1];
 if (!everyEvent || JSON.stringify(JSON.parse(everyEvent)) !== JSON.stringify(catalog.everyEvent)) {

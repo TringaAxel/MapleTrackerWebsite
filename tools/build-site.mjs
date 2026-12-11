@@ -10,12 +10,14 @@ import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadDictionaries } from "./dictionaries.mjs";
+import { ARTICLES } from "./articles.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.argv[2] ? resolve(process.argv[2]) : join(root, "_site");
 
 export const SITE = "https://mapletracker.ca";
 export const PAGES = { home: "index.html", privacy: "privacy-policy.html", terms: "terms-of-service.html" };
+export { ARTICLES };
 export const LANGUAGES = { en: { folder: "", locale: "en_CA", tag: "en-CA" }, fr: { folder: "fr/", locale: "fr_CA", tag: "fr-CA" } };
 const COPIED = ["styles.css", "site.js", "analytics.js", "motion.js", "favicon.png", "app-icon.png", "app-icon-128.png",
   "apple-touch-icon.png", "og-en.jpg", "og-fr.jpg", "404.html", "indexnow-key.txt", "fonts", "screens"];
@@ -131,6 +133,26 @@ function structuredData(page, language, source, copy) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 }
 
+function articleQuestions(body) {
+  const section = body.match(/<section\b[^>]*\bdata-faq(?:="[^"]*")?[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+  if (!section) throw new Error("Article has no marked FAQ section");
+  return [...section.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(([, question, answer]) => ({
+    question: plain(question).replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">"),
+    answer: plain(answer).replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  }));
+}
+
+function articleStructuredData(article, language, meta, body) {
+  const url = `${SITE}/${LANGUAGES[language].folder}${article.slug}`;
+  const tag = LANGUAGES[language].tag;
+  const website = { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Maple Tracker", inLanguage: ["en-CA", "fr-CA"], publisher: { "@id": `${SITE}/#developer` } };
+  const developer = { "@type": "Person", "@id": `${SITE}/#developer`, name: DEVELOPER, url: `${SITE}/` };
+  const webPage = { "@type": "WebPage", "@id": `${url}#page`, url, name: meta.title, description: meta.description, inLanguage: tag, isPartOf: { "@id": `${SITE}/#website` } };
+  const faq = { "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: tag,
+    mainEntity: articleQuestions(body).map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) };
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [website, developer, webPage, faq] }).replace(/</g, "\\u003c");
+}
+
 // What a search engine, a link preview and an assistant read about the page, before its words.
 function headTags(page, language, source, copy) {
   const file = PAGES[page];
@@ -164,6 +186,38 @@ function headTags(page, language, source, copy) {
   ].map(line => `  ${line}\n`).join("");
 }
 
+function articleHeadTags(article, language, meta, body) {
+  const url = `${SITE}/${LANGUAGES[language].folder}${article.slug}`;
+  const available = Object.keys(article.languages);
+  const title = escapeAttribute(meta.title);
+  const description = escapeAttribute(meta.description);
+  const image = `${SITE}/og-${language}.jpg`;
+  const alternates = available.map(code => `    <link rel="alternate" hreflang="${code}" href="${SITE}/${LANGUAGES[code].folder}${article.slug}">`);
+  if (available.includes("en") && available.includes("fr")) alternates.push(`    <link rel="alternate" hreflang="x-default" href="${SITE}/${article.slug}">`);
+  const other = available.find(code => code !== language);
+  return [
+    `<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">`,
+    `<link rel="canonical" href="${url}">`,
+    ...alternates,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Maple Tracker">`,
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${description}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:locale" content="${LANGUAGES[language].locale}">`,
+    ...(other ? [`<meta property="og:locale:alternate" content="${LANGUAGES[other].locale}">`] : []),
+    `<meta property="og:image" content="${image}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="${title}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${title}">`,
+    `<meta name="twitter:description" content="${description}">`,
+    `<meta name="twitter:image" content="${image}">`,
+    `<script type="application/ld+json">${articleStructuredData(article, language, meta, body)}</script>`
+  ].map(line => `  ${line}\n`).join("");
+}
+
 // Runs before the page shows. A link with ?lang= always wins, as the apps and the stores link that way. Without it,
 // an English page sends a visitor to the French page when they chose French here before or, with no choice yet,
 // when their browser prefers French. A French page is only left on request.
@@ -177,7 +231,9 @@ const LANGUAGE_SCRIPT = `  <script>
       const wanted = asked === "fr" || asked === "en" ? asked : page === "fr" || (saved || browser) === "fr" ? "fr" : "en";
       const cut = location.pathname.lastIndexOf("/") + 1;
       const folder = location.pathname.slice(0, cut);
-      const file = location.pathname.slice(cut);
+      // Empty path segments (e.g. "/" or "/fr/") need an explicit index file on hosts
+      // that do not map directories to index.html.
+      const file = location.pathname.slice(cut) || "index.html";
       if (wanted !== page) {
         document.documentElement.dataset.leaving = "";
         location.replace((wanted === "fr" ? folder + "fr/" : folder.replace(/fr\\/$/, "")) + file + location.hash);
@@ -209,11 +265,15 @@ function buildPage(page, language) {
 
   // French pages live one folder down, and the home page is linked by its folder, as its canonical address is.
   const up = language === "en" ? "" : "../";
+  html = html.replace(/^[ \t]*<a\b[^>]*\bdata-only-lang="([^"]+)"[^>]*>[\s\S]*?<\/a>\r?\n/gm, (whole, only) => language === only ? whole.replace(/\sdata-only-lang="[^"]+"/, "") : "");
   const pageFiles = new Set(Object.values(PAGES));
+  const articleSlugs = new Set(ARTICLES.map(article => article.slug));
   html = html.replace(/\b(src|href)="([^"]*)"/g, (whole, attribute, target) => {
     if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target)) return whole;
     const [path, hash = ""] = target.split(/(?=#)/);
+    if (path === "fr/calcul-presence-effective-citoyennete" && language === "fr") return `${attribute}="calcul-presence-effective-citoyennete${hash}"`;
     if (pageFiles.has(path)) return `${attribute}="${path === "index.html" ? "./" : path}${hash}"`;
+    if (articleSlugs.has(path)) return `${attribute}="${path}${hash}"`;
     return `${attribute}="${up}${target}"`;
   });
 
@@ -234,10 +294,65 @@ function buildPage(page, language) {
   writeFileSync(join(folder, file), html);
 }
 
+function buildArticle(article, language) {
+  const meta = article.languages[language];
+  if (!meta) return;
+  const template = readFileSync(join(root, PAGES.privacy), "utf8");
+  const body = readFileSync(join(root, meta.source), "utf8").trim();
+  const heading = body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
+  if (!heading) throw new Error(`${meta.source}: article body needs one h1`);
+  const content = body.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/i, "");
+  const copy = { ...shared[language], ...pages.privacy[language] };
+  const replaceOnce = (html, pattern, replacement) => {
+    if (!pattern.test(html)) throw new Error(`${meta.source}: cannot find ${pattern}`);
+    return html.replace(pattern, replacement);
+  };
+
+  let html = translate(template, copy, PAGES.privacy);
+  html = replaceOnce(html, /<html lang="en" data-lang="en">/, `<html lang="${language}" data-lang="${language}">`);
+  html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeText(meta.title)}</title>`);
+  html = replaceOnce(html, /  <meta name="description" content="[^"]*">\n/, `  <meta name="description" content="${escapeAttribute(meta.description)}">\n${articleHeadTags(article, language, meta, body)}`);
+  html = replaceOnce(html, /  <link rel="stylesheet" href="styles\.css">\n/, `${Object.keys(article.languages).length > 1 ? LANGUAGE_SCRIPT : ""}  <link rel="stylesheet" href="styles.css">\n`);
+  html = replaceOnce(html, /<body class="legal-page" data-page="privacy" data-track-page="Website Privacy Policy">/, `<body class="legal-page article-page" data-track-page="${escapeAttribute(article.trackPage)}">`);
+  html = replaceOnce(html, /<main id="main">[\s\S]*?<\/main>/, `<main id="main">\n    <section class="legal-hero"><div class="shell"><p class="eyebrow">Maple Tracker</p><h1>${heading}</h1></div></section>\n    <div class="shell legal-content article-content">${content}</div>\n  </main>`);
+
+  const available = Object.keys(article.languages);
+  html = html.replace(/^[ \t]*<a\b[^>]*\bdata-only-lang="([^"]+)"[^>]*>[\s\S]*?<\/a>\r?\n/gm, (whole, only) => language === only ? whole.replace(/\sdata-only-lang="[^"]+"/, "") : "");
+  const up = language === "en" ? "" : "../";
+  const pageFiles = new Set(Object.values(PAGES));
+  const articleSlugs = new Set(ARTICLES.map(item => item.slug));
+  html = html.replace(/\b(src|href)="([^"]*)"/g, (whole, attribute, target) => {
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target)) return whole;
+    const [path, hash = ""] = target.split(/(?=#)/);
+    if (path === `fr/${article.slug}` && language === "fr") return `${attribute}="${article.slug}${hash}"`;
+    if (pageFiles.has(path)) return `${attribute}="${path === "index.html" ? "./" : path}${hash}"`;
+    if (articleSlugs.has(path)) return `${attribute}="${path}${hash}"`;
+    return `${attribute}="${up}${target}"`;
+  });
+
+  const here = article.slug;
+  const there = available.includes(language === "en" ? "fr" : "en")
+    ? `${language === "en" ? "fr/" : "../"}${article.slug}`
+    : "../";
+  let switches = 0;
+  html = html.replace(/<a id="lang-(en|fr)" data-language="\1"/g, (whole, target) => {
+    switches++;
+    const href = target === language ? here : there;
+    return `<a id="lang-${target}" href="${href}" hreflang="${target}" lang="${target}"${target === language ? ' aria-current="true"' : ""} data-language="${target}"`;
+  });
+  if (switches !== 2) throw new Error(`${meta.source}: expected the two language links`);
+  if (/data-i18n|data-only-lang/.test(html)) throw new Error(`${meta.source}: a translation key or language-only marker was left in the page`);
+
+  const folder = join(out, LANGUAGES[language].folder);
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(join(folder, `${article.slug}.html`), html);
+}
+
 // The last commit that touched the page or its words, when the build runs inside the repository.
-function lastChange(file) {
+function lastChange(file, wordsFile = "i18n.js") {
   try {
-    return execFileSync("git", ["log", "-1", "--format=%cs", "--", file, "i18n.js"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null;
+    const files = wordsFile ? [file, wordsFile] : [file];
+    return execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null;
   } catch {
     return null;
   }
@@ -256,6 +371,19 @@ function sitemap() {
       "  </url>"
     ].join("\n");
   }));
+  for (const article of ARTICLES) for (const language of Object.keys(article.languages)) {
+    const url = `${SITE}/${LANGUAGES[language].folder}${article.slug}`;
+    const changed = lastChange(article.languages[language].source, "");
+    const available = Object.keys(article.languages);
+    entries.push([
+      "  <url>",
+      `    <loc>${url}</loc>`,
+      ...(changed ? [`    <lastmod>${changed}</lastmod>`] : []),
+      ...available.map(code => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE}/${LANGUAGES[code].folder}${article.slug}"/>`),
+      ...(available.includes("en") && available.includes("fr") ? [`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/${article.slug}"/>`] : []),
+      "  </url>"
+    ].join("\n"));
+  }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`;
 }
 
@@ -295,6 +423,7 @@ function llmsText(language) {
     `- [${label.home}](${address(language, "index.html")})`,
     `- [${plain(legal.privacy)}](${address(language, PAGES.privacy)})`,
     `- [${plain(legal.terms)}](${address(language, PAGES.terms)})`,
+    ...ARTICLES.filter(article => article.languages[language]).map(article => `- [${article.languages[language].title}](${SITE}/${LANGUAGES[language].folder}${article.slug})`),
     `- [${label.other}](${SITE}/${LANGUAGES[other].folder}llms.txt)`,
     ""
   ].join("\n");
@@ -308,6 +437,7 @@ export function build() {
     cpSync(join(root, name), join(out, name), { recursive: true });
   }
   for (const page of Object.keys(PAGES)) for (const language of Object.keys(LANGUAGES)) buildPage(page, language);
+  for (const article of ARTICLES) for (const language of Object.keys(article.languages)) buildArticle(article, language);
   writeFileSync(join(out, "sitemap.xml"), sitemap());
   writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   for (const language of Object.keys(LANGUAGES)) writeFileSync(join(out, LANGUAGES[language].folder, "llms.txt"), llmsText(language));

@@ -18,6 +18,8 @@
       "footer.infoTitle": "Information",
       "footer.privacy": "Privacy policy",
       "footer.terms": "Terms of service",
+      "footer.compare": "Maple Tracker vs MapleTrackDays",
+      "footer.guide": "Guide (in French): counting your 1,095 days",
       "footer.disclaimer": "Maple Tracker is not affiliated with Immigration, Refugees and Citizenship Canada or the Government of Canada.",
       "footer.made": "Made in Canada"
     },
@@ -37,6 +39,8 @@
       "footer.infoTitle": "Information",
       "footer.privacy": "Politique de confidentialité",
       "footer.terms": "Conditions d’utilisation",
+      "footer.compare": "Comparaison avec MapleTrackDays",
+      "footer.guide": "Calculer ses 1 095 jours de présence effective",
       "footer.disclaimer": "Maple Tracker n’est affilié ni à Immigration, Réfugiés et Citoyenneté Canada ni au gouvernement du Canada.",
       "footer.made": "Fait au Canada"
     }
