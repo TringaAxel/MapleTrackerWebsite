@@ -10,14 +10,14 @@ import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadDictionaries } from "./dictionaries.mjs";
-import { ARTICLES } from "./articles.mjs";
+import { ARTICLES, articleSlug } from "./articles.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.argv[2] ? resolve(process.argv[2]) : join(root, "_site");
 
 export const SITE = "https://mapletracker.ca";
 export const PAGES = { home: "index.html", privacy: "privacy-policy.html", terms: "terms-of-service.html" };
-export { ARTICLES };
+export { ARTICLES, articleSlug };
 export const LANGUAGES = { en: { folder: "", locale: "en_CA", tag: "en-CA" }, fr: { folder: "fr/", locale: "fr_CA", tag: "fr-CA" } };
 const COPIED = ["styles.css", "site.js", "analytics.js", "motion.js", "favicon.png", "app-icon.png", "app-icon-128.png",
   "apple-touch-icon.png", "og-en.jpg", "og-fr.jpg", "404.html", "indexnow-key.txt", "fonts", "screens"];
@@ -37,6 +37,18 @@ const escapeAttribute = value => escapeText(value).replace(/"/g, "&quot;");
 // Plain text of some words, keeping the non-breaking spaces French puts inside numbers.
 const plain = value => value.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/[ \t\r\n]+/g, " ").trim();
 const address = (language, file) => `${SITE}/${LANGUAGES[language].folder}${file === "index.html" ? "" : file}`;
+const articleAddress = (article, language) => `${SITE}/${LANGUAGES[language].folder}${articleSlug(article, language)}`;
+
+// Where a page in this language links an article named by any of its slugs: its version in this language, or else
+// the only version it has, in the other language's folder.
+function articleHref(path, language) {
+  for (const article of ARTICLES) for (const code of Object.keys(article.languages)) {
+    if (articleSlug(article, code) !== path) continue;
+    if (article.languages[language]) return articleSlug(article, language);
+    return `${language === "en" ? "fr/" : "../"}${path}`;
+  }
+  return null;
+}
 
 // The end of the element whose content starts at contentStart, as in tools/check-site.mjs.
 function contentEnd(html, tagName, contentStart) {
@@ -143,7 +155,7 @@ function articleQuestions(body) {
 }
 
 function articleStructuredData(article, language, meta, body) {
-  const url = `${SITE}/${LANGUAGES[language].folder}${article.slug}`;
+  const url = articleAddress(article, language);
   const tag = LANGUAGES[language].tag;
   const website = { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Maple Tracker", inLanguage: ["en-CA", "fr-CA"], publisher: { "@id": `${SITE}/#developer` } };
   const developer = { "@type": "Person", "@id": `${SITE}/#developer`, name: DEVELOPER, url: `${SITE}/` };
@@ -187,13 +199,13 @@ function headTags(page, language, source, copy) {
 }
 
 function articleHeadTags(article, language, meta, body) {
-  const url = `${SITE}/${LANGUAGES[language].folder}${article.slug}`;
+  const url = articleAddress(article, language);
   const available = Object.keys(article.languages);
   const title = escapeAttribute(meta.title);
   const description = escapeAttribute(meta.description);
   const image = `${SITE}/og-${language}.jpg`;
-  const alternates = available.map(code => `    <link rel="alternate" hreflang="${code}" href="${SITE}/${LANGUAGES[code].folder}${article.slug}">`);
-  if (available.includes("en") && available.includes("fr")) alternates.push(`    <link rel="alternate" hreflang="x-default" href="${SITE}/${article.slug}">`);
+  const alternates = available.map(code => `    <link rel="alternate" hreflang="${code}" href="${articleAddress(article, code)}">`);
+  if (available.includes("en") && available.includes("fr")) alternates.push(`    <link rel="alternate" hreflang="x-default" href="${articleAddress(article, "en")}">`);
   const other = available.find(code => code !== language);
   return [
     `<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">`,
@@ -220,8 +232,9 @@ function articleHeadTags(article, language, meta, body) {
 
 // Runs before the page shows. A link with ?lang= always wins, as the apps and the stores link that way. Without it,
 // an English page sends a visitor to the French page when they chose French here before or, with no choice yet,
-// when their browser prefers French. A French page is only left on request.
-const LANGUAGE_SCRIPT = `  <script>
+// when their browser prefers French. A French page is only left on request. The other language has the same file
+// name in its own folder, unless the page names its counterpart: an article whose address differs by language.
+const languageScript = (counterpart = null) => `  <script>
     (() => {
       const page = document.documentElement.lang;
       const asked = (new URLSearchParams(location.search).get("lang") || "").slice(0, 2).toLowerCase();
@@ -231,7 +244,7 @@ const LANGUAGE_SCRIPT = `  <script>
       const wanted = asked === "fr" || asked === "en" ? asked : page === "fr" || (saved || browser) === "fr" ? "fr" : "en";
       const cut = location.pathname.lastIndexOf("/") + 1;
       const folder = location.pathname.slice(0, cut);
-      const file = location.pathname.slice(cut);
+      const file = ${counterpart ? JSON.stringify(counterpart) : "location.pathname.slice(cut)"};
       if (wanted !== page) {
         document.documentElement.dataset.leaving = "";
         location.replace((wanted === "fr" ? folder + "fr/" : folder.replace(/fr\\/$/, "")) + file + location.hash);
@@ -256,7 +269,7 @@ function buildPage(page, language) {
   html = replaceOnce(html, /<html lang="en" data-lang="en">/, `<html lang="${language}" data-lang="${language}">`);
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeText(copy["meta.title"])}</title>`);
   html = replaceOnce(html, /  <meta name="description" content="[^"]*">\n/, `  <meta name="description" content="${escapeAttribute(copy["meta.description"])}">\n${headTags(page, language, source, copy)}`);
-  html = replaceOnce(html, /  <link rel="stylesheet" href="styles\.css">\n/, `${LANGUAGE_SCRIPT}  <link rel="stylesheet" href="styles.css">\n`);
+  html = replaceOnce(html, /  <link rel="stylesheet" href="styles\.css">\n/, `${languageScript()}  <link rel="stylesheet" href="styles.css">\n`);
 
   // A screenshot comes in both languages in the source; a built page keeps its own.
   html = html.replace(new RegExp(`^[ \\t]*<img class="shot-${other}"[^>]*>\\n`, "gm"), "");
@@ -265,13 +278,12 @@ function buildPage(page, language) {
   const up = language === "en" ? "" : "../";
   html = html.replace(/^[ \t]*<a\b[^>]*\bdata-only-lang="([^"]+)"[^>]*>[\s\S]*?<\/a>\r?\n/gm, (whole, only) => language === only ? whole.replace(/\sdata-only-lang="[^"]+"/, "") : "");
   const pageFiles = new Set(Object.values(PAGES));
-  const articleSlugs = new Set(ARTICLES.map(article => article.slug));
   html = html.replace(/\b(src|href)="([^"]*)"/g, (whole, attribute, target) => {
     if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target)) return whole;
     const [path, hash = ""] = target.split(/(?=#)/);
-    if (path === "fr/calcul-presence-effective-citoyennete" && language === "fr") return `${attribute}="calcul-presence-effective-citoyennete${hash}"`;
     if (pageFiles.has(path)) return `${attribute}="${path === "index.html" ? "./" : path}${hash}"`;
-    if (articleSlugs.has(path)) return `${attribute}="${path}${hash}"`;
+    const article = articleHref(path, language);
+    if (article) return `${attribute}="${article}${hash}"`;
     return `${attribute}="${up}${target}"`;
   });
 
@@ -309,28 +321,28 @@ function buildArticle(article, language) {
   html = replaceOnce(html, /<html lang="en" data-lang="en">/, `<html lang="${language}" data-lang="${language}">`);
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeText(meta.title)}</title>`);
   html = replaceOnce(html, /  <meta name="description" content="[^"]*">\n/, `  <meta name="description" content="${escapeAttribute(meta.description)}">\n${articleHeadTags(article, language, meta, body)}`);
-  html = replaceOnce(html, /  <link rel="stylesheet" href="styles\.css">\n/, `${Object.keys(article.languages).length > 1 ? LANGUAGE_SCRIPT : ""}  <link rel="stylesheet" href="styles.css">\n`);
+  const other = Object.keys(article.languages).find(code => code !== language);
+  const slug = articleSlug(article, language);
+  const counterpart = other && articleSlug(article, other) !== slug ? articleSlug(article, other) : null;
+  html = replaceOnce(html, /  <link rel="stylesheet" href="styles\.css">\n/, `${other ? languageScript(counterpart) : ""}  <link rel="stylesheet" href="styles.css">\n`);
   html = replaceOnce(html, /<body class="legal-page" data-page="privacy" data-track-page="Website Privacy Policy">/, `<body class="legal-page article-page" data-track-page="${escapeAttribute(article.trackPage)}">`);
   html = replaceOnce(html, /<main id="main">[\s\S]*?<\/main>/, () => `<main id="main">\n${body}\n  </main>`);
 
-  const available = Object.keys(article.languages);
   html = html.replace(/^[ \t]*<a\b[^>]*\bdata-only-lang="([^"]+)"[^>]*>[\s\S]*?<\/a>\r?\n/gm, (whole, only) => language === only ? whole.replace(/\sdata-only-lang="[^"]+"/, "") : "");
   const up = language === "en" ? "" : "../";
   const pageFiles = new Set(Object.values(PAGES));
-  const articleSlugs = new Set(ARTICLES.map(item => item.slug));
   html = html.replace(/\b(src|href)="([^"]*)"/g, (whole, attribute, target) => {
     if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target)) return whole;
     const [path, hash = ""] = target.split(/(?=#)/);
-    if (path === `fr/${article.slug}` && language === "fr") return `${attribute}="${article.slug}${hash}"`;
     if (pageFiles.has(path)) return `${attribute}="${path === "index.html" ? "./" : path}${hash}"`;
-    if (articleSlugs.has(path)) return `${attribute}="${path}${hash}"`;
+    const linked = articleHref(path, language);
+    if (linked) return `${attribute}="${linked}${hash}"`;
     return `${attribute}="${up}${target}"`;
   });
 
-  const here = article.slug;
-  const there = available.includes(language === "en" ? "fr" : "en")
-    ? `${language === "en" ? "fr/" : "../"}${article.slug}`
-    : "../";
+  // The language switch links the same article in the other language, or the other home page when there is none.
+  const here = slug;
+  const there = other ? `${language === "en" ? "fr/" : "../"}${articleSlug(article, other)}` : "../";
   let switches = 0;
   html = html.replace(/<a id="lang-(en|fr)" data-language="\1"/g, (whole, target) => {
     switches++;
@@ -342,7 +354,7 @@ function buildArticle(article, language) {
 
   const folder = join(out, LANGUAGES[language].folder);
   mkdirSync(folder, { recursive: true });
-  writeFileSync(join(folder, `${article.slug}.html`), html);
+  writeFileSync(join(folder, `${slug}.html`), html);
 }
 
 // The last commit that touched the page or its words, when the build runs inside the repository.
@@ -369,15 +381,15 @@ function sitemap() {
     ].join("\n");
   }));
   for (const article of ARTICLES) for (const language of Object.keys(article.languages)) {
-    const url = `${SITE}/${LANGUAGES[language].folder}${article.slug}`;
+    const url = articleAddress(article, language);
     const changed = lastChange(article.languages[language].source, "");
     const available = Object.keys(article.languages);
     entries.push([
       "  <url>",
       `    <loc>${url}</loc>`,
       ...(changed ? [`    <lastmod>${changed}</lastmod>`] : []),
-      ...available.map(code => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE}/${LANGUAGES[code].folder}${article.slug}"/>`),
-      ...(available.includes("en") && available.includes("fr") ? [`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/${article.slug}"/>`] : []),
+      ...available.map(code => `    <xhtml:link rel="alternate" hreflang="${code}" href="${articleAddress(article, code)}"/>`),
+      ...(available.includes("en") && available.includes("fr") ? [`    <xhtml:link rel="alternate" hreflang="x-default" href="${articleAddress(article, "en")}"/>`] : []),
       "  </url>"
     ].join("\n"));
   }
@@ -420,7 +432,7 @@ function llmsText(language) {
     `- [${label.home}](${address(language, "index.html")})`,
     `- [${plain(legal.privacy)}](${address(language, PAGES.privacy)})`,
     `- [${plain(legal.terms)}](${address(language, PAGES.terms)})`,
-    ...ARTICLES.filter(article => article.languages[language]).map(article => `- [${article.languages[language].title}](${SITE}/${LANGUAGES[language].folder}${article.slug})`),
+    ...ARTICLES.filter(article => article.languages[language]).map(article => `- [${article.languages[language].title}](${articleAddress(article, language)})`),
     `- [${label.other}](${SITE}/${LANGUAGES[other].folder}llms.txt)`,
     ""
   ].join("\n");

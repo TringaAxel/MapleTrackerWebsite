@@ -1,3 +1,7 @@
+// An article lives at its slug in each language (English at the root, French under /fr/). A language can name its
+// own slug when the address should read in that language.
+export const articleSlug = (article, language) => article.languages[language]?.slug ?? article.slug;
+
 export const ARTICLES = [
   {
     slug: "maple-tracker-vs-mapletrackdays",
@@ -19,6 +23,12 @@ export const ARTICLES = [
     slug: "calcul-presence-effective-citoyennete",
     trackPage: "Website Presence Guide",
     languages: {
+      en: {
+        slug: "how-to-count-1095-days-citizenship",
+        source: "articles/how-to-count-1095-days-citizenship.en.html",
+        title: "How to Count Your 1,095 Days for Canadian Citizenship",
+        description: "How to count your 1,095 days of physical presence in Canada: IRCC's rules, a worked example with numbers and a free app to track your trips."
+      },
       fr: {
         source: "articles/calcul-presence-effective-citoyennete.fr.html",
         title: "Calculer ses 1 095 jours de présence effective (guide)",

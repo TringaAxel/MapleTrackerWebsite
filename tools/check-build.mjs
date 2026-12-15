@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadDictionaries } from "./dictionaries.mjs";
-import { ARTICLES, LANGUAGES, PAGES, SITE } from "./build-site.mjs";
+import { ARTICLES, LANGUAGES, PAGES, SITE, articleSlug } from "./build-site.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = mkdtempSync(join(tmpdir(), "maple-site-"));
@@ -91,21 +91,22 @@ try {
     }
   }
 
-  const missingSlugs = ["record-trips-outside-canada-citizenship", "examen-citoyennete-canadienne-pratique", "how-to-count-1095-days-citizenship", "best-apps-track-days-canada-citizenship"];
+  const missingSlugs = ["record-trips-outside-canada-citizenship", "examen-citoyennete-canadienne-pratique", "best-apps-track-days-canada-citizenship"];
   const noteMarkers = /DRAFT|BROUILLON|\[CONFIRM\]|Notes for Axel|Notes pour Axel|à ne pas publier|planned page|page prévue/i;
   for (const article of ARTICLES) for (const language of Object.keys(article.languages)) {
     const meta = article.languages[language];
     const prefix = LANGUAGES[language].folder;
-    const where = prefix + article.slug + ".html";
+    const slug = articleSlug(article, language);
+    const where = prefix + slug + ".html";
     const folder = join(out, prefix);
-    const file = join(folder, article.slug + ".html");
+    const file = join(folder, slug + ".html");
     if (!existsSync(file)) { problems.push(where + ": not built"); continue; }
     const html = readFileSync(file, "utf8");
-    const url = SITE + "/" + prefix + article.slug;
+    const url = SITE + "/" + prefix + slug;
     const available = Object.keys(article.languages);
     const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(([, code, href]) => [code, href]);
-    const expectedAlternates = available.map(code => [code, SITE + "/" + LANGUAGES[code].folder + article.slug]);
-    if (available.includes("en") && available.includes("fr")) expectedAlternates.push(["x-default", SITE + "/" + article.slug]);
+    const expectedAlternates = available.map(code => [code, SITE + "/" + LANGUAGES[code].folder + articleSlug(article, code)]);
+    if (available.includes("en") && available.includes("fr")) expectedAlternates.push(["x-default", SITE + "/" + articleSlug(article, "en")]);
     if (JSON.stringify(alternates) !== JSON.stringify(expectedAlternates)) problems.push(where + ": wrong hreflang alternates " + JSON.stringify(alternates));
     if (!html.includes('<html lang="' + language + '"')) problems.push(where + ": wrong document language");
     if (decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "") !== meta.title) problems.push(where + ": wrong title");
@@ -126,7 +127,7 @@ try {
     if (/\bdata-page=/.test(html)) problems.push(where + ": article must not carry the template data-page");
     if (!html.includes(`<body class="legal-page article-page" data-track-page="${article.trackPage}">`)) problems.push(where + ": data-track-page is not " + article.trackPage);
     if (available.length > 1 && !/const page = document\.documentElement\.lang/.test(html)) problems.push(where + ": missing language redirect script for its counterpart");
-    if (available.length === 1 && (alternates.some(([code]) => code === "en" || code === "x-default") || (language === "fr" && alternates.some(([, href]) => href === SITE + "/" + article.slug)))) problems.push(where + ": points to a nonexistent English article");
+    if (available.length === 1 && (alternates.some(([code]) => code === "en" || code === "x-default") || (language === "fr" && alternates.some(([, href]) => href === SITE + "/" + slug)))) problems.push(where + ": points to a nonexistent English article");
     if ((html.match(/<script type="application\/ld\+json">/g) ?? []).length !== 1) problems.push(where + ": expected one JSON-LD block");
     try {
       const json = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "null");
@@ -158,19 +159,31 @@ try {
     const sitemapEntry = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => entry).find(entry => entry.includes("<loc>" + url + "</loc>"));
     const sitemapAlternates = [...(sitemapEntry ?? "").matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map(([, code, href]) => [code, href]);
     if (JSON.stringify(sitemapAlternates) !== JSON.stringify(expectedAlternates)) problems.push("sitemap.xml: wrong alternates for " + where);
-    if (article.slug === "calcul-presence-effective-citoyennete") {
-      if (!html.includes('<a id="lang-fr" href="calcul-presence-effective-citoyennete"') || !html.includes('<a id="lang-en" href="../"')) problems.push(where + ": language switch should stay in French or return to the English home page");
+    // The language switch and the redirect lead to the same article in the other language, whose address can differ.
+    const other = available.find(code => code !== language);
+    if (other) {
+      const otherSlug = articleSlug(article, other);
+      const there = (language === "en" ? "fr/" : "../") + otherSlug;
+      if (!html.includes('<a id="lang-' + language + '" href="' + slug + '"') || !html.includes('<a id="lang-' + other + '" href="' + there + '"')) problems.push(where + ": language switch does not link " + slug + " and " + there);
+      const named = html.match(/const file = ("[^"]*"|location\.pathname\.slice\(cut\));/)?.[1];
+      const expected = otherSlug === slug ? "location.pathname.slice(cut)" : JSON.stringify(otherSlug);
+      if (named !== expected) problems.push(where + ": the language redirect leads to " + named + ", expected " + expected);
+    } else {
+      if (!html.includes('<a id="lang-' + language + '" href="' + slug + '"') || !html.includes('href="../"')) problems.push(where + ": language switch should stay on the page or return to the other home page");
       if (/const page = document\.documentElement\.lang/.test(html)) problems.push(where + ": must not include the language redirect script");
       if (html.includes('property="og:locale:alternate"')) problems.push(where + ": must not advertise an alternate locale");
-      if (html.includes(SITE + "/" + article.slug)) problems.push(where + ": references an English article URL");
     }
   }
   for (const [language, expected] of [["en", "Maple Tracker vs MapleTrackDays"], ["fr", "Comparaison avec MapleTrackDays"]]) {
     const html = readFileSync(join(out, language === "en" ? "" : "fr", "index.html"), "utf8");
     if (!html.includes(expected)) problems.push(language + ": comparison footer link is missing");
   }
-  if (!readFileSync(join(out, "fr", "index.html"), "utf8").includes("Calculer ses 1 095 jours de présence effective")) problems.push("fr/index.html: presence guide footer link is missing");
-  if (readFileSync(join(out, "index.html"), "utf8").includes("Guide (in French): counting your 1,095 days")) problems.push("index.html: French-only guide link is visible in English");
+  for (const [language, expected] of [["en", '<a href="how-to-count-1095-days-citizenship">How to count your 1,095 days</a>'], ["fr", '<a href="calcul-presence-effective-citoyennete">Calculer ses 1 095 jours de présence effective</a>']]) {
+    for (const file of Object.values(PAGES)) {
+      const html = readFileSync(join(out, language === "en" ? "" : "fr", file), "utf8");
+      if (!html.includes(expected)) problems.push((language === "en" ? "" : "fr/") + file + ": presence guide footer link is missing or leads to the other language");
+    }
+  }
 
   if (!readFileSync(join(out, "robots.txt"), "utf8").includes(`Sitemap: ${SITE}/sitemap.xml`)) problems.push("robots.txt: does not name the sitemap");
   for (const language of Object.keys(LANGUAGES)) {

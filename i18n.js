@@ -19,7 +19,7 @@
       "footer.privacy": "Privacy policy",
       "footer.terms": "Terms of service",
       "footer.compare": "Maple Tracker vs MapleTrackDays",
-      "footer.guide": "Guide (in French): counting your 1,095 days",
+      "footer.guide": "How to count your 1,095 days",
       "footer.disclaimer": "Maple Tracker is not affiliated with Immigration, Refugees and Citizenship Canada or the Government of Canada.",
       "footer.made": "Made in Canada"
     },

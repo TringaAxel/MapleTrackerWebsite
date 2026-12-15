@@ -8,7 +8,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ARTICLES } from "./articles.mjs";
+import { ARTICLES, articleSlug } from "./articles.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = file => readFileSync(join(root, file), "utf8");
@@ -55,8 +55,8 @@ for (const entry of catalog.pages) {
   if (article.trackPage !== page) problems.push(`tools/articles.mjs: "${slug}" is tracked as "${article.trackPage}", the catalog says "${page}"`);
   for (const language of Object.keys(article.languages)) {
     const prefix = language === "en" ? "" : "fr/";
-    const path = join(built, prefix, `${slug}.html`);
-    checked.push({ page, events, where: `${prefix}${slug}.html`, html: readFileSync(path, "utf8"),
+    const name = `${articleSlug(article, language)}.html`;
+    checked.push({ page, events, where: `${prefix}${name}`, html: readFileSync(join(built, prefix, name), "utf8"),
       script: new RegExp(`<script src="${language === "en" ? "" : "\\.\\./"}analytics\\.js"><\\/script>`) });
   }
 }
