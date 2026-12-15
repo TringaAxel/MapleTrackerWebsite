@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Serves the built site in dist/ with directory indexes and extensionless HTML paths,
+// Serves the built site in _site/ with directory indexes and extensionless HTML paths,
 // so hosts that do not map "/" to index.html still show the home page.
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = join(fileURLToPath(new URL("..", import.meta.url)), "dist");
+const root = join(fileURLToPath(new URL("..", import.meta.url)), "_site");
 const port = Number(process.env.PORT) || 3000;
 const types = {
   ".html": "text/html; charset=utf-8",
