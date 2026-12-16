@@ -10,7 +10,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 
 - **The app is the hero.** Every section shows real app screens, or a drawing of what the app computes, before it explains. Visitors are checking an immigration deadline: they need to see the product, not a mood.
 - **One accent: the maple red** (`--red`, #ff3b30 on dark and #d62d22 on light). It marks the italic half of each heading, days outside Canada and the privacy panel. It is the colour of the app icon and of the leaf on the dashboard.
-- **Identity motif: the maple leaf that fills up.** It appears on the hero phone and in the leaf gauge in "How it works". These two are the only elements with a soft red glow, because in the app the leaf glows as days add up.
+- **Identity motif: the maple leaf that fills up.** It appears on the hero phone, on the watch in "Coming in version 1.4" and in the leaf gauge in "How it works". These three are the only elements with a soft red glow, because in the app the leaf glows as days add up.
 
 ## Palette
 
@@ -28,7 +28,7 @@ Reason: ink, paper and maple red are the app's own palette. Green appears only w
 
 ## Themes
 
-Dark is the default and the only theme without JavaScript, because the app's screenshots and phones are dark and read best there. Light is offered in the header and follows the system setting on a first visit, because many visitors read on a phone set to light mode. The calculator card, the app-icon tiles, the phones and the red privacy panel keep their own colours in both themes: they show the app, not the page.
+Dark is the default and the only theme without JavaScript, because the app's screenshots and phones are dark and read best there. Light is offered in the header and follows the system setting on a first visit, because many visitors read on a phone set to light mode. The calculator card, the app-icon tiles, the phones, the watches and the red privacy panel keep their own colours in both themes: they show the app, not the page.
 
 ## Type
 
@@ -46,7 +46,8 @@ Dark is the default and the only theme without JavaScript, because the app's scr
 
 - Glass (backdrop blur) only on the header, which scrolls over content. Floating cards and chips are solid.
 - Shadows are neutral (`--shade`); glow is reserved for the two leaves above.
-- No badges such as "New": the headings say what is new.
+- No badges such as "New": the headings say what is new. What is announced before its release says so in its label ("Coming in version 1.4") and in a line that gives what is known about the date.
+- The Apple Watch screens are drawn in HTML from the app's own captures and measures (46 mm, 208 × 248 points), with the app's wording in each language, because the captures exist in French only.
 
 ## Motion (MOTION 2)
 
