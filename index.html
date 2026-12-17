@@ -44,6 +44,7 @@
     <section class="hero">
       <div class="shell hero-grid">
         <div class="hero-copy">
+          <a class="hero-news" href="#watch" data-track="Hero Apple Watch Announcement"><svg class="hero-news-watch" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="10" height="11" rx="3.2"/><path d="M7.4 4.5 8 1.8h4l.6 2.7M7.4 15.5 8 18.2h4l.6-2.7M15 8.6h1"/></svg><span data-i18n="hero.news">Version 1.4 is coming to Apple Watch</span><svg class="hero-news-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           <h1 data-i18n-html="hero.title">Know exactly<br><em>where you stand.</em></h1>
           <p class="hero-lead" data-i18n="hero.lead">Track your physical presence, keep every trip organized, and see your path to Canadian citizenship in one calm, private place.</p>
           <div class="store-row">
@@ -84,6 +85,95 @@
         <div><dt data-i18n="facts.threeTitle">14 languages</dt><dd data-i18n="facts.threeBody">Including English and French</dd></div>
         <div><dt data-i18n="facts.fourTitle">No account</dt><dd data-i18n="facts.fourBody">Start without an email or a password</dd></div>
       </dl>
+    </section>
+
+    <section class="section watch-band" id="watch">
+      <div class="shell">
+        <div class="watch-grid">
+          <div class="watch-copy">
+            <div class="section-head reveal">
+              <p class="eyebrow" data-i18n="watch.eyebrow">Coming in version 1.4</p>
+              <h2 data-i18n-html="watch.title">Your days,<br><em>on your wrist.</em></h2>
+              <p data-i18n="watch.lead">Maple Tracker is coming to Apple Watch. Raise your wrist to see how many days you have, when you could apply and which trips are on record, with the same numbers as on your iPhone.</p>
+            </div>
+            <ul class="checks reveal">
+              <li><span class="check"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span data-i18n="watch.one">The dashboard, the estimated date and your trips by year, for each person you track.</span></li>
+              <li><span class="check"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span data-i18n="watch.two">Add a trip from your wrist and see what it takes off your count before you save it.</span></li>
+              <li><span class="check"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span data-i18n="watch.three">Back from a trip? One tap on “I returned to Canada today” closes it.</span></li>
+              <li><span class="check"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span data-i18n="watch.four">Ask for your PDF report on the watch and find it on your iPhone, ready to share.</span></li>
+            </ul>
+            <p class="fine watch-fine reveal" data-i18n="watch.fine">Version 1.4 is in the works and has no release date yet. The Apple Watch app will come with the iPhone app and will need watchOS 11 or later.</p>
+          </div>
+          <div class="wrist reveal" role="img" aria-label="Three Apple Watch screens. The dashboard for Camille: a maple leaf filled to 816 of 1,095 days, 279 days remaining. The impact of a trip to Japan from September 12 to 24, 2026: 11 days subtracted, with a Save button. The citizenship quiz at question 3 of 20: “Who is Canada’s Head of State?”" data-i18n-aria-label="watch.artLabel">
+            <div class="wrist-watch wrist-left">
+              <div class="watch">
+                <div class="watch-screen">
+                  <div class="w-bar"><span class="w-round"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></span><span class="w-title">Impact</span><span class="w-time">10:09</span></div>
+                  <div class="w-body">
+                    <div class="w-trip"><i class="w-flag flag-jp"></i><span><b data-i18n="ui.tripTwoName">Japan</b><small data-i18n="watch.uiTripDates">Sep 12–24, 2026</small></span></div>
+                    <div class="w-note"><b data-i18n="watch.uiTripDays">− 11 days</b><small data-i18n="watch.uiSubtracted">Subtracted from your physical presence.</small></div>
+                    <span class="w-btn" data-i18n="watch.uiSave">Save</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wrist-watch wrist-right">
+              <div class="watch">
+                <div class="watch-screen w-fade">
+                  <div class="w-bar"><span class="w-round"><svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg></span><span class="w-title">Quiz</span><span class="w-time">10:09</span></div>
+                  <div class="w-body">
+                    <div class="w-kv"><span data-i18n="watch.uiQuestion">Question 3/20</span><span data-i18n="watch.uiScore">Score: 2/2</span></div>
+                    <div class="w-progress"><i></i></div>
+                    <p class="w-q" data-i18n="watch.uiQuizQuestion">Who is Canada’s Head of State?</p>
+                    <div class="w-row"><i>A</i><b data-i18n="watch.uiOptionA">The Prime Minister</b></div>
+                    <div class="w-row"><i>B</i><b data-i18n="watch.uiOptionB">The Governor General</b></div>
+                    <div class="w-row"><i>C</i><b data-i18n="watch.uiOptionC">The Sovereign (King or Queen)</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wrist-watch wrist-front">
+              <div class="watch">
+                <div class="watch-screen">
+                  <div class="w-bar"><span class="w-chip"><i>C</i>Camille</span><span class="w-time">10:09</span></div>
+                  <div class="w-body w-center">
+                    <div class="w-leaf">
+                      <svg viewBox="0 0 3906 4061">
+                        <defs><clipPath id="watch-leaf-clip"><path d="M1863 4061L1908 3198L1797 3100L938 3251L1054 2931L1034 2858L93 2096L305 1997L339 1918L153 1346L695 1461L768 1423L873 1176L1296 1630L1407 1573L1203 521L1530 710L1621 683L1953 31L2285 683L2376 710L2703 521L2499 1573L2610 1630L3033 1176L3138 1423L3211 1461L3753 1346L3567 1918L3601 1997L3813 2096L2872 2858L2852 2931L2968 3251L2109 3100L1998 3198L2043 4061Z"/></clipPath><linearGradient id="watch-leaf-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5433b"/><stop offset="1" stop-color="#8e1f1a"/></linearGradient></defs>
+                        <path class="w-leaf-empty" d="M1863 4061L1908 3198L1797 3100L938 3251L1054 2931L1034 2858L93 2096L305 1997L339 1918L153 1346L695 1461L768 1423L873 1176L1296 1630L1407 1573L1203 521L1530 710L1621 683L1953 31L2285 683L2376 710L2703 521L2499 1573L2610 1630L3033 1176L3138 1423L3211 1461L3753 1346L3567 1918L3601 1997L3813 2096L2872 2858L2852 2931L2968 3251L2109 3100L1998 3198L2043 4061Z"/>
+                        <g clip-path="url(#watch-leaf-clip)"><rect y="1058" width="3906" height="3003" fill="url(#watch-leaf-fill)"/><rect class="w-leaf-level" y="1058" width="3906" height="46"/></g>
+                        <path class="w-leaf-outline" d="M1863 4061L1908 3198L1797 3100L938 3251L1054 2931L1034 2858L93 2096L305 1997L339 1918L153 1346L695 1461L768 1423L873 1176L1296 1630L1407 1573L1203 521L1530 710L1621 683L1953 31L2285 683L2376 710L2703 521L2499 1573L2610 1630L3033 1176L3138 1423L3211 1461L3753 1346L3567 1918L3601 1997L3813 2096L2872 2858L2852 2931L2968 3251L2109 3100L1998 3198L2043 4061Z"/>
+                      </svg>
+                    </div>
+                    <p class="w-count"><b>816</b><span data-i18n="watch.uiGoal">/ 1,095</span></p>
+                    <span class="w-pill" data-i18n="watch.uiRemaining">279 days remaining</span>
+                  </div>
+                  <span class="w-fab"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></span>
+                  <span class="w-dots"><i class="is-on"></i><i></i><i></i><i></i><i></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="news">
+          <article class="tile news-tile reveal">
+            <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.35"/><path d="M12 3a9 9 0 1 1-8.5 6"/><path d="M12 8v4.4l2.6 1.6"/></svg></span>
+            <h3 data-i18n="watch.faceTitle">On your watch face.</h3>
+            <p data-i18n="watch.faceBody">Complications in four formats, Smart Stack included, show the count of the person you choose. The number moves on at midnight, even if your iPhone is not nearby.</p>
+          </article>
+          <article class="tile news-tile reveal">
+            <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="6.5" rx="2.4"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2.4"/><path d="m14.6 16.8 1.5 1.5 2.6-3"/></svg></span>
+            <h3 data-i18n="watch.quizTitle">The quiz, without your iPhone.</h3>
+            <p data-i18n="watch.quizBody">The 170 questions are stored on the watch. Play rounds of 20 with each answer explained, and pick up an unfinished round later.</p>
+          </article>
+          <article class="tile news-tile reveal">
+            <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3H7.2A2.2 2.2 0 0 0 5 5.2v13.6A2.2 2.2 0 0 0 7.2 21h9.6a2.2 2.2 0 0 0 2.2-2.2V8.5z"/><path d="M13.5 3v5.5H19"/><path d="M8.5 13h7M8.5 16.8h4.5"/></svg></span>
+            <h3 data-i18n="watch.exportTitle">Absences, laid out for IRCC.</h3>
+            <p data-i18n="watch.exportBody">Also planned for version 1.4, on iPhone and Android: add a reason to each trip and export your absences in the order of IRCC’s citizenship and PR card forms, as a CSV file or a sheet to print.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="new">
@@ -460,6 +550,7 @@
           <details data-track="FAQ When To Apply"><summary data-i18n="faq.twoQuestion">Does Maple Tracker tell me when I can apply?</summary><p data-i18n="faq.twoAnswer">It shows an estimate of your physical presence and a projected date. It does not assess the other citizenship requirements, so check your dates with the official IRCC physical presence calculator before you apply. The FAQ tab in the app links to it.</p></details>
           <details data-track="FAQ Several People"><summary data-i18n="faq.peopleQuestion">Can I track more than one person?</summary><p data-i18n="faq.peopleAnswer">Yes. Since version 1.3, you can add the people you count days for. Each one has their own permanent residence date, status before PR, arrival date, trips and quiz progress, and you switch between them at the top of the dashboard. A trip taken together can be copied to the others who travelled.</p></details>
           <details data-track="FAQ Android"><summary data-i18n="faq.threeQuestion">Is Maple Tracker available on Android?</summary><p data-i18n="faq.threeAnswer">Yes. Maple Tracker is on Google Play for Android 9 and later, and on the App Store for iPhone.</p></details>
+          <details data-track="FAQ Apple Watch"><summary data-i18n="faq.watchQuestion">Is there an Apple Watch app?</summary><p data-i18n="faq.watchAnswer">Not yet. An Apple Watch app is planned for version 1.4 of Maple Tracker for iPhone. It will show your day count, your estimated date and your trips, let you add a trip from your wrist and offer complications for your watch face. It has no release date yet.</p></details>
           <details data-track="FAQ Location"><summary data-i18n="faq.fourQuestion">Does automatic trip detection send my location to a server?</summary><p data-i18n="faq.fourAnswer">Not to Maple Tracker, which runs no server that receives your location. To find the country you are in, the app passes your position to your phone’s geocoding service, Apple’s on iPhone and the device’s on Android, which may use the network. On iPhone, location samples and the trip in progress are stored on your phone and are never synchronized through iCloud, even with iCloud sync on. On Android, the app keeps only the country it detects, not your coordinates.</p></details>
           <details data-track="FAQ Account"><summary data-i18n="faq.fiveQuestion">Do I need to create an account?</summary><p data-i18n="faq.fiveAnswer">No. You can begin tracking without providing a name, email address or immigration documents.</p></details>
           <details data-track="FAQ Export"><summary data-i18n="faq.sixQuestion">Can I export my information?</summary><p data-i18n="faq.sixAnswer">Yes. Maple Tracker generates a PDF summary of a person’s residency timeline, trips and current count, with their name on it, in English and French.</p></details>

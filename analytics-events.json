@@ -30,6 +30,7 @@
       "page": "Website Home",
       "file": "index.html",
       "events": [
+        { "element": "Hero Apple Watch Announcement", "actions": ["Clicked"] },
         { "element": "Hero App Store", "actions": ["Clicked"] },
         { "element": "Hero Google Play", "actions": ["Clicked"] },
         { "element": "Platforms App Store", "actions": ["Clicked"] },
@@ -42,6 +43,7 @@
         { "element": "FAQ When To Apply", "actions": ["Opened"] },
         { "element": "FAQ Several People", "actions": ["Opened"] },
         { "element": "FAQ Android", "actions": ["Opened"] },
+        { "element": "FAQ Apple Watch", "actions": ["Opened"] },
         { "element": "FAQ Location", "actions": ["Opened"] },
         { "element": "FAQ Account", "actions": ["Opened"] },
         { "element": "FAQ Export", "actions": ["Opened"] },

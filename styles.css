@@ -925,6 +925,512 @@ html[data-lang="fr"] .shot-fr {
   fill: var(--red);
 }
 
+/* Coming in 1.4: the Apple Watch app */
+
+.hero-news {
+  min-height: 44px;
+  margin-bottom: -10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.hero-news:hover {
+  color: var(--fg);
+}
+
+.hero-news svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.hero-news-watch {
+  color: var(--red);
+}
+
+.hero-news-arrow {
+  transition: transform 0.25s var(--ease);
+}
+
+.hero-news:hover .hero-news-arrow {
+  transform: translateX(4px);
+}
+
+.watch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.watch-copy .section-head {
+  margin-bottom: 36px;
+}
+
+.watch-copy .checks {
+  max-width: 34em;
+}
+
+.watch-fine {
+  max-width: 38em;
+  margin-top: 30px;
+  line-height: 1.55;
+}
+
+/* Three watches, the dashboard in front. They are drawn from the app's captures at the app's own sizes: --w is one
+   point of a 46 mm screen (208 × 248 points), so a watch scales with the room the group has. */
+.wrist {
+  position: relative;
+  width: min(100%, 640px);
+  aspect-ratio: 100 / 52;
+  justify-self: center;
+  order: -1;
+  container-type: inline-size;
+}
+
+.wrist-watch {
+  position: absolute;
+}
+
+.wrist-front {
+  --w: 0.178cqw;
+  top: 0;
+  left: 29cqw;
+}
+
+.wrist-left,
+.wrist-right {
+  --w: 0.1314cqw;
+  top: 10cqw;
+}
+
+.wrist-left {
+  left: 0;
+  transform: rotate(-4deg);
+}
+
+.wrist-right {
+  right: 0;
+  transform: rotate(4deg);
+}
+
+.watch {
+  position: relative;
+  width: calc(236 * var(--w));
+  height: calc(276 * var(--w));
+  display: grid;
+  place-items: center;
+  border-radius: calc(66 * var(--w));
+  background: linear-gradient(145deg, #3a3a40 0%, #151518 55%, #0a0a0c 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 calc(34 * var(--w)) calc(60 * var(--w)) calc(-22 * var(--w)) var(--shade);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.watch::before,
+.watch::after {
+  content: "";
+  position: absolute;
+}
+
+.watch::before {
+  top: calc(62 * var(--w));
+  right: calc(-9 * var(--w));
+  width: calc(10 * var(--w));
+  height: calc(42 * var(--w));
+  border-radius: calc(3 * var(--w)) calc(5 * var(--w)) calc(5 * var(--w)) calc(3 * var(--w));
+  background: linear-gradient(180deg, #44444a, #19191c);
+}
+
+.watch::after {
+  top: calc(126 * var(--w));
+  right: calc(-4 * var(--w));
+  width: calc(5 * var(--w));
+  height: calc(58 * var(--w));
+  border-radius: 0 calc(3 * var(--w)) calc(3 * var(--w)) 0;
+  background: #222226;
+}
+
+.watch-screen {
+  position: relative;
+  width: calc(208 * var(--w));
+  height: calc(248 * var(--w));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: calc(52 * var(--w));
+  background: #000000;
+  color: #f4f3f1;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.w-fade::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(40 * var(--w));
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), #000000 88%);
+}
+
+.w-bar {
+  height: calc(42 * var(--w));
+  flex: none;
+  padding: calc(9 * var(--w)) calc(24 * var(--w)) 0 calc(14 * var(--w));
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--w));
+}
+
+.w-round,
+.w-fab {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.w-round {
+  width: calc(30 * var(--w));
+  height: calc(30 * var(--w));
+}
+
+.w-round svg,
+.w-fab svg {
+  width: calc(16 * var(--w));
+  height: calc(16 * var(--w));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.w-title {
+  font-size: calc(15 * var(--w));
+  font-weight: 600;
+}
+
+.w-time {
+  margin-left: auto;
+  font-size: calc(15 * var(--w));
+  font-weight: 500;
+}
+
+.w-chip {
+  height: calc(30 * var(--w));
+  padding: 0 calc(11 * var(--w)) 0 calc(3 * var(--w));
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--w));
+  border-radius: calc(15 * var(--w));
+  background: rgba(255, 255, 255, 0.12);
+  font-size: calc(14 * var(--w));
+  font-weight: 600;
+}
+
+.w-chip i,
+.w-row i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.w-chip i {
+  width: calc(24 * var(--w));
+  height: calc(24 * var(--w));
+  border-radius: 50%;
+  background: #3a3a40;
+  font-size: calc(12 * var(--w));
+}
+
+.w-body {
+  min-height: 0;
+  flex: 1;
+  padding: calc(2 * var(--w)) calc(10 * var(--w)) 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--w));
+}
+
+.w-body small {
+  color: #a5a5ab;
+  font-size: calc(13 * var(--w));
+  line-height: 1.3;
+}
+
+.w-center {
+  padding-right: calc(16 * var(--w));
+  align-items: center;
+  gap: 0;
+}
+
+/* The leaf glows on the watch as it does in the app. */
+.w-leaf {
+  position: relative;
+  width: calc(72 * var(--w));
+}
+
+.w-leaf::before {
+  content: "";
+  position: absolute;
+  inset: calc(-38 * var(--w));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(229, 67, 59, 0.24), rgba(229, 67, 59, 0));
+}
+
+.w-leaf svg {
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.w-leaf-empty {
+  fill: rgba(255, 255, 255, 0.07);
+}
+
+.w-leaf-level {
+  fill: #ff8a80;
+}
+
+.w-leaf-outline {
+  fill: none;
+  stroke: #ff6a5e;
+  stroke-width: 80;
+  stroke-linejoin: round;
+}
+
+.w-count {
+  margin-top: calc(9 * var(--w));
+  display: flex;
+  align-items: baseline;
+  gap: calc(5 * var(--w));
+  white-space: nowrap;
+}
+
+.w-count b {
+  font-size: calc(36 * var(--w));
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.w-count span {
+  color: #a5a5ab;
+  font-size: calc(12 * var(--w));
+}
+
+.w-pill {
+  height: calc(22 * var(--w));
+  margin-top: calc(9 * var(--w));
+  padding: 0 calc(10 * var(--w));
+  display: inline-flex;
+  align-items: center;
+  border-radius: calc(11 * var(--w));
+  background: rgba(255, 106, 94, 0.14);
+  color: #ff8a80;
+  font-size: calc(13 * var(--w));
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.w-fab {
+  position: absolute;
+  right: calc(16 * var(--w));
+  bottom: calc(12 * var(--w));
+  width: calc(36 * var(--w));
+  height: calc(36 * var(--w));
+}
+
+.w-dots {
+  position: absolute;
+  top: 50%;
+  right: calc(5 * var(--w));
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--w));
+  transform: translateY(-50%);
+}
+
+.w-dots i {
+  width: calc(5 * var(--w));
+  height: calc(5 * var(--w));
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.w-dots .is-on {
+  background: #f4f3f1;
+}
+
+.w-trip {
+  padding: calc(6 * var(--w)) calc(4 * var(--w)) calc(4 * var(--w));
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--w));
+}
+
+.w-trip span,
+.w-note {
+  display: flex;
+  flex-direction: column;
+}
+
+.w-trip span {
+  gap: calc(2 * var(--w));
+}
+
+.w-trip b {
+  font-size: calc(17 * var(--w));
+  font-weight: 600;
+}
+
+.w-flag {
+  width: calc(30 * var(--w));
+  height: calc(30 * var(--w));
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #2a2a2f;
+}
+
+.w-flag::before {
+  content: "";
+  width: calc(17 * var(--w));
+  height: calc(12 * var(--w));
+  border-radius: calc(2 * var(--w));
+  background: radial-gradient(circle, #d7263d 0 27%, #ffffff 31%);
+}
+
+.w-note {
+  padding: calc(10 * var(--w)) calc(12 * var(--w));
+  gap: calc(4 * var(--w));
+  border-radius: calc(16 * var(--w));
+  background: #1a1a1e;
+}
+
+.w-note b {
+  font-size: calc(15 * var(--w));
+  font-weight: 600;
+}
+
+.w-btn {
+  height: calc(44 * var(--w));
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(22 * var(--w));
+  background: #f4f3f1;
+  color: #0b0b0d;
+  font-size: calc(16 * var(--w));
+  font-weight: 600;
+}
+
+.w-kv {
+  padding-inline: calc(4 * var(--w));
+  display: flex;
+  justify-content: space-between;
+  gap: calc(8 * var(--w));
+  color: #a5a5ab;
+  font-size: calc(12.5 * var(--w));
+  white-space: nowrap;
+}
+
+.w-progress {
+  height: calc(4 * var(--w));
+  flex: none;
+  margin-inline: calc(4 * var(--w));
+  border-radius: calc(2 * var(--w));
+  background: #2a2a2f;
+}
+
+.w-progress i {
+  width: 10%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: #f4f3f1;
+}
+
+.w-q {
+  padding-inline: calc(4 * var(--w));
+  font-size: calc(15 * var(--w));
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.w-row {
+  min-height: calc(46 * var(--w));
+  flex: none;
+  padding: calc(7 * var(--w)) calc(12 * var(--w));
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--w));
+  border-radius: calc(16 * var(--w));
+  background: #1a1a1e;
+}
+
+.w-row i {
+  width: calc(24 * var(--w));
+  height: calc(24 * var(--w));
+  border-radius: calc(8 * var(--w));
+  background: #2a2a2f;
+  font-size: calc(13 * var(--w));
+}
+
+.w-row b {
+  font-size: calc(15 * var(--w));
+  font-weight: 600;
+}
+
+@media (max-width: 980px) {
+  .watch-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wrist {
+    order: 0;
+  }
+}
+
+/* On a phone the dashboard sits above the two others, so each screen stays readable. */
+@media (max-width: 680px) {
+  .wrist {
+    width: min(100%, 400px);
+    aspect-ratio: 100 / 129;
+  }
+
+  .wrist-front {
+    --w: 0.25cqw;
+    left: 20.5cqw;
+  }
+
+  .wrist-left,
+  .wrist-right {
+    --w: 0.2cqw;
+    top: 74cqw;
+    transform: none;
+  }
+
+  .wrist-right {
+    right: 2cqw;
+  }
+}
+
 /* A look inside: a row of phones that scrolls sideways when it does not fit */
 
 .inside-row {
