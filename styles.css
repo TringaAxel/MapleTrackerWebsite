@@ -925,7 +925,7 @@ html[data-lang="fr"] .shot-fr {
   fill: var(--red);
 }
 
-/* Coming in 1.4: the Apple Watch app */
+/* New in 1.4: the Apple Watch app */
 
 .hero-news {
   min-height: 44px;
@@ -2465,6 +2465,49 @@ html[data-lang="fr"] .shot-fr {
   bottom: 30px;
 }
 
+/* Support: the donation page */
+
+.support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.support-grid .section-head {
+  margin-bottom: 0;
+}
+
+.support-grid h2 {
+  font-size: clamp(2.6rem, 1.5rem + 3.2vw, 4.25rem);
+}
+
+.support-copy {
+  max-width: 34em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.support-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.5;
+}
+
+.support-copy .fine {
+  color: var(--paper-muted);
+  line-height: 1.55;
+}
+
+.store .support-cup {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* FAQ */
 
 .faq-grid {
@@ -3512,6 +3555,7 @@ html[data-lang="fr"] .shot-fr {
 #how,
 #download,
 #privacy,
+#support,
 #faq {
   scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 100px);
 }
@@ -3618,6 +3662,7 @@ html[data-lang="fr"] .shot-fr {
   }
 
   .calc-grid,
+  .support-grid,
   .faq-grid {
     grid-template-columns: minmax(0, 1fr);
   }

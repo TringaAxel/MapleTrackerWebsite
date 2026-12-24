@@ -10,7 +10,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 
 - **The app is the hero.** Every section shows real app screens, or a drawing of what the app computes, before it explains. Visitors are checking an immigration deadline: they need to see the product, not a mood.
 - **One accent: the maple red** (`--red`, #ff3b30 on dark and #d62d22 on light). It marks the italic half of each heading, days outside Canada and the privacy panel. It is the colour of the app icon and of the leaf on the dashboard.
-- **Identity motif: the maple leaf that fills up.** It appears on the hero phone, on the watch in "Coming in version 1.4" and in the leaf gauge in "How it works". These three are the only elements with a soft red glow, because in the app the leaf glows as days add up.
+- **Identity motif: the maple leaf that fills up.** It appears on the hero phone, on the watch in "New in version 1.4" and in the leaf gauge in "How it works". These three are the only elements with a soft red glow, because in the app the leaf glows as days add up.
 
 ## Palette
 
@@ -46,7 +46,7 @@ Dark is the default and the only theme without JavaScript, because the app's scr
 
 - Glass (backdrop blur) only on the header, which scrolls over content. Floating cards and chips are solid.
 - Shadows are neutral (`--shade`); glow is reserved for the two leaves above.
-- No badges such as "New": the headings say what is new. What is announced before its release says so in its label ("Coming in version 1.4") and in a line that gives what is known about the date.
+- No badges such as "New": the headings say what is new. What is announced before its release says so in its label ("Coming in version …") and in a line that gives what is known about the date.
 - The Apple Watch screens are drawn in HTML from the app's own captures and measures (46 mm, 208 × 248 points), with the app's wording in each language, because the captures exist in French only.
 
 ## Motion (MOTION 2)
