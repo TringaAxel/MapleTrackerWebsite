@@ -36,6 +36,7 @@
         { "element": "Platforms App Store", "actions": ["Clicked"] },
         { "element": "Platforms Google Play", "actions": ["Clicked"] },
         { "element": "Privacy Policy", "actions": ["Clicked"] },
+        { "element": "Support Buy Me A Coffee", "actions": ["Clicked"] },
         { "element": "FAQ What It Is", "actions": ["Opened"] },
         { "element": "FAQ Price", "actions": ["Opened"] },
         { "element": "FAQ Days Needed", "actions": ["Opened"] },
